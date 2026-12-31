@@ -1,5 +1,5 @@
 /* The app without a connection. Made by build.mjs: the mark below changes with every version, and that is how a phone learns that there is a new one. */
-const OWN = '2-12s-', MARK = 'c5bedee3f4eb332d', CACHE = OWN + MARK, REST = ['./manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-mask-512.png'];
+const OWN = '2-12s-', MARK = 'b8663688ca615bc0', CACHE = OWN + MARK, REST = ['./manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-mask-512.png'];
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 /* GitHub hands out files for some minutes after they were replaced. The old page under the new mark would stay for good: so the page has to be the one this file was made for. */
 async function page() {

@@ -1096,6 +1096,43 @@ button.slot:active{background:rgba(255,190,110,.07)}
 @media (prefers-reduced-motion:reduce){#spShine,#spShine .sp-card,#spShine .sp-ray,.sp-badge.l5{animation:none}}
 @media (max-width:350px){.sp-main .sp-val{font-size:33px}.sp-main .sp-val small{font-size:14px}.sp-top{flex-wrap:wrap}}
 
+/* ---- 25-bell.css ---- */
+/* ---------- the bell (25-bell.js): the timer in the header, on a step of the routine, on the card of the block, in its sheet ---------- */
+.bl-pill{display:inline-flex;align-items:center;gap:6px;flex:none;height:40px;padding:0 12px 0 10px;border-radius:12px;border:1px solid var(--ember-line);background:var(--ember-dim);color:var(--ember-text);font-variant-numeric:tabular-nums;transition:transform .25s var(--ease-spring)}
+.bl-pill[hidden]{display:none}
+.bl-pill b{font-family:var(--font-display);font-weight:400;font-size:20px;letter-spacing:.04em;line-height:1;padding-top:2px}
+.bl-pill:active{transform:scale(.93);transition-duration:.08s}
+.bl-pill.paused{border-color:var(--border);background:var(--surface);color:var(--ink-2)}
+.bl-pill.over{background:var(--ember-grad);border-color:transparent;color:var(--on-ember);animation:blPulse 1s ease-in-out infinite}
+@keyframes blPulse{50%{transform:scale(1.06)}}
+@keyframes blBlink{50%{opacity:.4}}
+@media(max-width:999px){body.bl-on .hdr .word{display:none}}      /* a phone has no room for both: the mark stays */
+
+.bl-go{position:absolute;top:8px;right:8px;z-index:1;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--ink-2);background:rgba(0,0,0,.3);border:1px solid var(--border-soft);transition:transform .25s var(--ease-spring)}
+.bl-go:active{transform:scale(.9);transition-duration:.08s}
+.bl-go.on{color:var(--ember-text);border-color:var(--ember-line)}
+.td-live .td-ll,.td-live .td-lt2{padding-right:46px}
+/* the last ten minutes of a block */
+.td-live.soon{border-color:rgba(255,176,70,.8);box-shadow:0 0 0 1px rgba(255,150,40,.22),0 10px 34px rgba(255,110,30,.18)}
+.td-live.soon .td-lw > span:first-child b{animation:blBlink 1.6s ease-in-out infinite}
+
+.bl-chips{display:flex;flex-direction:column;gap:6px;flex:none;margin-left:auto;align-self:center}
+.bl-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:76px;min-height:40px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink-2);font-variant-numeric:tabular-nums;transition:transform .25s var(--ease-spring)}
+.sk-steps .bl-chip b,.bl-chip b{display:inline;font-family:var(--font-display);font-weight:400;font-size:18px;letter-spacing:.04em;line-height:1;padding-top:2px;color:inherit}
+.bl-chip.on{background:var(--ember-dim);border-color:var(--ember-line);color:var(--ember-text)}
+.bl-chip:active{transform:scale(.92);transition-duration:.08s}
+
+.bl-face{display:grid;place-items:center;margin:4px 0 16px}
+.bl-face .ring-txt .n{font-size:62px;font-variant-numeric:tabular-nums}
+.bl-face .ring-txt .d{font-size:12px;margin-top:5px}
+.bl-face.over .ring-wrap{animation:blPulse 1s ease-in-out infinite}
+.bl-acts{display:flex;gap:9px;margin-bottom:14px}
+.bl-acts:empty{display:none}
+.bl-acts .btn{flex:1 1 0;min-width:0;width:auto;padding-left:8px;padding-right:8px}
+.bl-pre .chip{flex:1 0 21%;min-height:46px;font-size:14px;text-align:center}
+.bl-note{margin-top:14px;font-size:12.5px}
+@media(prefers-reduced-motion:reduce){.bl-pill.over,.bl-face.over .ring-wrap,.td-live.soon .td-lw > span:first-child b{animation:none}}
+
 /* ---- 30-train.css ---- */
 /* TRAIN. Prefix .tr-
    Read from the floor, two metres away: names and numbers are Bebas, set buttons are 60 px. */
@@ -1351,6 +1388,12 @@ body.tr-resting:not(.sheet-open):not(.page-open) #toast{bottom:calc(var(--nav-h)
 .st-m.down{color:#f08a78}
 
 /* hero */
+.st-goal{display:flex;align-items:flex-end;gap:7px;max-width:100%;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit}
+.st-goal .big{font-size:min(var(--hb),calc((100cqw - 26px)/var(--w,3)))}
+.st-goal > .icon,.st-goal > svg{flex:none;color:var(--ember-text);margin-bottom:9px}
+.st-goal:active{opacity:.7}
+.st-pick{margin-bottom:12px}
+.st-pick .chip{flex:1;min-height:48px;font-family:var(--font-display);font-size:24px;font-weight:400;letter-spacing:.03em}
 .st-ring{position:relative;flex:none}
 .st-notch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .st-notch circle{stroke:#17120f}
@@ -3825,6 +3868,7 @@ body.lkd-on:not(.sheet-open) #toast{top:calc(18px + env(safe-area-inset-top,0px)
   <div class="word">2-<b>12</b>'S</div>
   <button type="button" class="day-chip" id="hdrDay">&nbsp;</button>
   <div class="spacer"></div>
+  <button type="button" class="bl-pill" id="hdrBell" hidden onclick="App.bell.tap()" aria-label="Timer"></button>
   <button class="icon-btn" id="btnWhy" type="button" aria-label="Your why" title="Your why"></button>
   <button class="icon-btn" id="btnSettings" type="button" aria-label="Settings" title="Settings"></button>
 </header>
@@ -7312,9 +7356,10 @@ App.fx = (function () {
     tick: [[880, 0, .06, .10], [1320, .015, .05, .06]], step: [[660, 0, .04, .06]], undo: [[659, 0, .05, .06], [440, .05, .09, .05]],
     seal: [[147, 0, .11, .10, 's'], [880, .01, .05, .10], [1175, .03, .05, .05]], beat: [[659, 0, .09, .10], [988, .07, .10, .10], [1319, .15, .2, .08]],
     win: [[523, 0, .22, .13], [659, .13, .3, .13], [784, .27, .45, .11]], warm: [[196, 0, .5, .09, 's'], [262, .08, .5, .07, 's']],
-    rank: [[392, 0, .18, .12], [523, .12, .2, .12], [659, .24, .2, .12], [1047, .38, .55, .10]], alarm: [[880, 0, .13, .10], [880, .2, .13, .10], [1175, .4, .3, .10]], nope: [[196, 0, .08, .07, 's'], [165, .05, .11, .06, 's']]
+    rank: [[392, 0, .18, .12], [523, .12, .2, .12], [659, .24, .2, .12], [1047, .38, .55, .10]], alarm: [[880, 0, .13, .10], [880, .2, .13, .10], [1175, .4, .3, .10]],
+    soon: [[784, 0, .2, .2], [1047, .22, .4, .2]], over: [[1047, 0, .16, .22], [1319, .18, .16, .22], [1568, .36, .5, .22]], ring: [[1568, 0, .12, .24], [1568, .18, .12, .24], [1568, .36, .12, .24], [2093, .56, .5, .22]],      // the bell (25-bell.js): louder, they must be heard across a room nope: [[196, 0, .08, .07, 's'], [165, .05, .11, .06, 's']]
   };
-  var BUZZ = { tick: 8, step: 5, undo: 12, seal: [12, 30, 22], beat: [14, 30, 14, 30, 30], win: [20, 50, 20, 50, 60], warm: 20, rank: [20, 40, 20, 40, 20, 40, 90], alarm: [60, 80, 60], nope: 20 };
+  var BUZZ = { tick: 8, step: 5, undo: 12, seal: [12, 30, 22], beat: [14, 30, 14, 30, 30], win: [20, 50, 20, 50, 60], warm: 20, rank: [20, 40, 20, 40, 20, 40, 90], alarm: [60, 80, 60], soon: [40, 70, 40], over: [70, 60, 70, 60, 70], ring: [90, 60, 90, 60, 180], nope: 20 };
   function muted() { return S && S.ui.prefs.mute === true; }
   /* An iPhone starts sound only inside a finished tap, and stops it after a call or a locked screen ('interrupted'). A hold ends in a timer, so the finger that lifts wakes it. */
   function wake() { if (ac && ac.state !== 'running') { var p = ac.resume(); if (p && p.catch) p.catch(function () { /* the next tap */ }); } }
@@ -7945,14 +7990,18 @@ App.look = (function () {
   /* How long the owner builds that day, and what today won or lost against a normal one. */
   function buildWords(date) { var m = workMinutes(listOn(date), date), d = m - workMinutes(usualList(date), date); return m ? ' · Build ' + fmtDur(m) + (d ? ' <em class="' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + ' min</em>' : '') : ''; }
   /* A day without a deep block is a day off: missing numbers wait until five. */
+  var topLive = '';
   function schedHtml(t, d) {
+    topLive = '';
     var bs = blocksFor(t), n = nowMinute(), cur = nowIdx(bs, n), c = bs[cur], nx = bs.filter(function (b) { return b.start > n; })[0], one = -1, mine = d.plan.top3[0], see = seen >= 0 && seen !== dow(t) ? addDays(t, (seen - dow(t) + 7) % 7) : '', ses = sessionOn(see || t), owed = App.store.owed(); if (!bs.length) return '';
     bs.some(function (b, i) { if (b.deep) one = i; return b.deep; }); if (one >= 0 && mine && (bs[one].note || '').toLowerCase().indexOf(mine.toLowerCase()) === 0) mine = '';      // the block says it already
     var days = '<div class="td-dow" role="group" aria-label="See another day">' + [1, 2, 3, 4, 5, 6, 0].map(function (x) { var on = see ? x === seen : x === dow(t); return '<button type="button" class="' + (on ? 'on' : '') + (x === dow(t) ? ' today' : '') + '" data-k="w-' + x + '" aria-pressed="' + on + '" aria-label="' + DOW_LONG[x] + '" ' + call('see', x) + '>' + DOW[x].charAt(0) + '</button>'; }).join('') + '</div>';
     var head = '<div class="td-dh"><b>' + DOW_LONG[dow(see || t)] + '</b><span>' + esc(ses ? ses.name : 'No workout') + buildWords(see || t) + '</span><button type="button" class="link-btn" data-k="v-times" onclick="App.today.times()">Every week</button></div>' + (mayShape(see || t) ? '<button type="button" class="td-up' + ((ownOf(see || t) || {}).wake ? ' own' : '') + '" data-k="v-up" onclick="App.next.wake(\'' + (see || t) + '\')">' + icon('sun', 18) + '<span class="grow">The day starts at <b>' + esc(fmtClock(wakeMinute(see || t))) + '</b></span><span class="td-uc">Change</span></button>' : ''), body;
+    /* The block that runs. On a phone it stands right under the hero, so it is the first thing to see; on a computer it leads THE DAY. */
+    var live = c ? '<div class="td-live' + (c.end - n <= 10 ? ' soon' : '') + '">' + App.bell.go() + '<div class="td-ll">Right now · ' + span(c) + '</div><div class="td-lt2">' + esc(c.name) + '</div>' + (c.note ? '<div class="td-ln">' + esc(c.note) + '</div>' : '') + (cur === one && mine ? '<div class="td-ln td-mine">' + esc(mine) + '</div>' : '') + App.skin.under(t, bs, cur, true) + (owed && !c.deep && cur > one && (one >= 0 || n >= 1020) ? '<button type="button" class="td-owe" data-k="v-owe" onclick="App.store.openLog(\'' + sid(owed) + '\',\'' + yesterdayStr() + '\')">' + icon('dollar', 18) + '<span class="grow">Yesterday\'s numbers are not in.</span><b>Log them</b></button>' : '') +
+        '<div class="td-lw"><span><b id="tdLeft">' + leftWords(c.end - n) + '</b> left</span>' + (nx ? '<span class="td-lx">Next <b>' + clock12(nx.start) + '</b> ' + esc(nx.name) + '</span>' : '') + '</div><div class="bar"><i id="tdLeftBar" style="width:' + leftPct(c) + '%"></i></div>' + (d.closed ? '' : App.look.lock(t, c) + '<div class="td-mvs" id="tdMove">' + moveHtml() + '</div>' + App.look.slot('block', { date: t, block: c })) + '</div>' : ''; topLive = App.look.wide() ? '' : live;
     var body0; if (see) { body = body0 = blocksFor(see); body = head + App.next.slots(see, body, null, null, function (b, i) { return App.skin.under(see, body0, i); }); }
-    else body = (c ? '<div class="td-live"><div class="td-ll">Right now · ' + span(c) + '</div><div class="td-lt2">' + esc(c.name) + '</div>' + (c.note ? '<div class="td-ln">' + esc(c.note) + '</div>' : '') + (cur === one && mine ? '<div class="td-ln td-mine">' + esc(mine) + '</div>' : '') + App.skin.under(t, bs, cur, true) + (owed && !c.deep && cur > one && (one >= 0 || n >= 1020) ? '<button type="button" class="td-owe" data-k="v-owe" onclick="App.store.openLog(\'' + sid(owed) + '\',\'' + yesterdayStr() + '\')">' + icon('dollar', 18) + '<span class="grow">Yesterday\'s numbers are not in.</span><b>Log them</b></button>' : '') +
-        '<div class="td-lw"><span><b id="tdLeft">' + leftWords(c.end - n) + '</b> left</span>' + (nx ? '<span class="td-lx">Next <b>' + clock12(nx.start) + '</b> ' + esc(nx.name) + '</span>' : '') + '</div><div class="bar"><i id="tdLeftBar" style="width:' + leftPct(c) + '%"></i></div>' + (d.closed ? '' : App.look.lock(t, c) + '<div class="td-mvs" id="tdMove">' + moveHtml() + '</div>' + App.look.slot('block', { date: t, block: c })) + '</div>' : '') +
+    else body = (topLive ? '' : live) +
       head + App.next.slots(t, bs, function (b, i) { return n >= b.end ? ' past' : i === cur ? ' now' : ''; }, function (b, i) { return i === one ? mine : ''; }, function (b, i) { return n >= b.end || i === cur ? '' : App.skin.under(t, bs, i); });
     return fold('day', 'The day', 'clock', c ? c.name : n < bs[0].start ? 'Up at ' + fmtClock(bs[0].start) : 'Lights out', days + body, ((cur >= 0 || n < bs[0].start) && !d.closed) || window.innerWidth >= 1000);
   }
@@ -7980,7 +8029,7 @@ App.look = (function () {
     var over = !desk && d.closed, none = !roundsFor(t).length, rest = desk && (d.closed ? rows.length > 6 : none && rows.length > 4), off = desk && none && !d.closed && (!rest || d.plan.top3.some(Boolean)), skin = App.skin.rowHtml(t), wide = !next || Math.abs(blocksFor(t).length - blocksFor(addDays(t, 1)).length) > 3 ? ' wide' : '', day = '<div class="col td-day' + wide + '">' + (desk ? '' : smith) + schedHtml(t, d) + '</div>', prom = '<div class="col td-prom">' + promisesHtml(t, d) + footHtml(t, d, last) + (desk && !rest ? smith : '') + (over || rest ? '' : skin) + '</div>';
     next = next ? '<div class="col td-tmrw' + wide + '">' + next + '</div>' : '';
     var round = roundHtml(t, d, free && !last && !planned);
-    el.innerHTML = '<div class="cols td-cols"><div class="col td-now">' + heroHtml(t) + App.look.slot('today', { date: t }) + (ask ? '<div class="card td-asks">' + ask + '</div>' : bar) + (off ? '' : round) + (rest ? smith + skin : over ? skin : '') + '</div>' + (over ? next + day + prom : (desk ? prom + (off ? '<div class="col td-off">' + round + '</div>' : '') + day : day + prom) + next) + '</div>';
+    el.innerHTML = '<div class="cols td-cols"><div class="col td-now">' + heroHtml(t) + App.look.slot('today', { date: t }) + (ask ? '<div class="card td-asks">' + ask + '</div>' : bar) + topLive + (off ? '' : round) + (rest ? smith + skin : over ? skin : '') + '</div>' + (over ? next + day + prom : (desk ? prom + (off ? '<div class="col td-off">' + round + '</div>' : '') + day : day + prom) + next) + '</div>';
   };
 
   /* ============================================================
@@ -8186,7 +8235,7 @@ App.look = (function () {
   }
   function quickBody() {
     var t = todayStr(), go = function (ic, w, on) { return '<button type="button" class="tile" onclick="' + on + '"><span class="top">' + icon(ic, 22) + '</span><span class="tl">' + w + '</span></button>'; };
-    return (peekDay(t).closed ? '<p class="muted mb12">Today is sealed.</p>' : '<div class="tiles">' + tiles(t, 'q') + '</div>') + '<div class="tiles mt12">' + go('dollar', 'Test numbers', 'App.today.leaveTo(\'test\')') + go('camera', 'Add a photo', 'App.today.leaveTo(\'photo\')') + '</div>' +
+    return (peekDay(t).closed ? '<p class="muted mb12">Today is sealed.</p>' : '<div class="tiles">' + tiles(t, 'q') + '</div>') + '<div class="tiles mt12">' + go('dollar', 'Test numbers', 'App.today.leaveTo(\'test\')') + go('camera', 'Add a photo', 'App.today.leaveTo(\'photo\')') + go('clock', 'Timer', 'App.bell.open()') + '</div>' +
       (App.smith.ready() ? '<button type="button" class="btn ghost mt12" onclick="App.today.leaveTo(\'smith\')">' + icon('hammer', 18) + 'Tell the Smith</button>' : '') +
       '<button type="button" class="btn ghost mt12" onclick="App.today.openSOS()">' + icon('shield', 18) + 'Urge? Hold the line</button>';
   }
@@ -8436,7 +8485,7 @@ App.look = (function () {
     var n = 0, many = l.length > MANY, big = many || l.length === 1, sub = !big && x.name.indexOf(':') > 0 ? x.name.slice(x.name.indexOf(':') + 1).trim() : '', nx = many && l[i + 1];
     return sheetHead(big ? x.name.replace(/:$/, '') : 'Routine', DOW_LONG[dow(t)] + ', ' + shortDate(t) + (big ? ' · ' + fmtClock(x.at) : '')) + (l.length > 1 ? '<div class="sk-tabs' + (many ? ' many' : '') + '" role="group" aria-label="Part of the day">' + l.map(function (q) { return '<button type="button" class="' + (q === x ? 'on' : '') + '" data-k="sk-' + q.id + '" aria-pressed="' + (q === x) + '" onclick="App.skin.pick(\'' + sid(q.id) + '\')"><b>' + esc(q.tab) + '</b><small>' + esc(many ? clock(q.at) : fmtClock(q.at)) + '</small></button>'; }).join('') + '</div>' : '') +
       (sub ? '<div class="sk-sub">' + esc(sub.charAt(0).toUpperCase() + sub.slice(1)) + '</div>' : '') + x.steps.filter(function (s) { return s.warn; }).map(function (s) { return '<p class="sk-warn">' + icon('info', 17) + '<span>' + esc(s.what) + '</span></p>'; }).join('') +
-      '<ol class="sk-steps">' + x.steps.filter(function (s) { return !s.warn; }).map(function (s) { return '<li><i aria-hidden="true">' + (++n) + '</i><span><b>' + esc(s.what) + '</b>' + (s.how ? '<small>' + esc(s.how) + '</small>' : '') + '</span></li>'; }).join('') + '</ol>' +
+      '<ol class="sk-steps">' + x.steps.filter(function (s) { return !s.warn; }).map(function (s) { return '<li><i aria-hidden="true">' + (++n) + '</i><span><b>' + esc(s.what) + '</b>' + (s.how ? '<small>' + esc(s.how) + '</small>' : '') + '</span>' + App.bell.chips(s.what + ' ' + (s.how || ''), 'sk-' + x.id + '-' + n, s.what) + '</li>'; }).join('') + '</ol>' +
       '<div class="sk-foot"><button type="button" class="link-btn sk-edit" data-k="sk-edit" onclick="App.settings.skin(\'' + sid(x.id) + '\')">' + icon('edit', 14) + 'Change this</button>' + (nx ? '<button type="button" class="link-btn sk-next" data-k="sk-next" onclick="App.skin.pick(\'' + sid(nx.id) + '\')">' + esc(clock(nx.at) + ' ' + nx.tab) + icon('chevR', 14) + '</button>' : '') + '</div>';
   }
   /* The part that is shown stands in the middle of the row. from: where the row stood before it was drawn again. */
@@ -8455,6 +8504,151 @@ App.look = (function () {
   HOOKS.news.push(function () { if (up && sheetOpen()) draw(resetSheet); });
   HOOKS.rollover.push(function () { if (up && sheetOpen()) App.closeSheet(); });      // a new day: not yesterday's
 })();
+
+/* ==== 25-bell.js ==== */
+/* 25-bell.js — the bell: a chime before a block of the day ends and when it ends, and a timer for anything.
+   Prefix .bl-   Namespace App.bell
+   - The chime: 10 minutes before a block of today ends, and at its end. Once each, only while the app is open,
+     never on opening it, never behind "Lights out". One switch in Settings (S.ui.prefs.bell, on unless false).
+   - The timer: one at a time, kept on this device ('li_timer_v1': no secret, nothing personal), so a reload keeps it.
+     While it runs it stands in the header on every tab. A step of the routine that names a time starts it with one tap.
+   - Nothing here is ticked, written into the record or earns XP. A web page cannot ring from a locked phone: the sheet says so.
+*/
+App.bell = (function () {
+  var KEY = 'li_timer_v1', DONE = 'li_bell_v1', PRE = [30, 60, 120, 180, 300, 600, 900, 1800], SOON = 10;
+  var T = null, iv = null, up = false, lock = null, asking = false, no = 0, rings = [], first = true;
+
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function write(k, v) { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) { /* private mode: it lives as long as the page */ } }
+  function load() {
+    var o = read(KEY); T = isObj(o) && num(o.total, 0) > 0 ? { end: num(o.end, 0), total: clamp(Math.round(num(o.total, 0)), 5, 10800), left: Math.max(0, num(o.left, 0)), label: str(o.label, 60), src: sid(o.src || ''), rang: o.rang === true } : null;
+    if (T && !T.left && nowMs() - T.end > 600000) { T = null; write(KEY, null); }      // over long ago: nothing to say any more
+  }
+  function st() { return !T ? 'idle' : T.left ? 'paused' : T.end > nowMs() ? 'run' : 'over'; }
+  function leftMs() { return !T ? 0 : T.left ? T.left : Math.max(0, T.end - nowMs()); }
+  function fmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); }
+  function words(sec) { return sec < 60 ? sec + ' sec' : sec % 60 ? fmt(sec * 1000) : sec / 60 + ' min'; }
+  function shown(s) { return s === 'over' ? 'Time' : fmt(leftMs()); }
+  function pct(s) { return !T || s === 'over' ? 0 : clamp(100 * leftMs() / (T.total * 1000), 0, 100); }
+  function word(s) { return s === 'run' ? 'left' : s === 'paused' ? 'paused' : s === 'over' ? 'time' : 'ready'; }
+  function sub(s) { return s === 'idle' ? 'Tap a time. It rings when it is over.' : T.label || (s === 'over' ? 'Over.' : s === 'paused' ? 'Paused.' : 'Running.'); }
+
+  /* ---------- the timer ---------- */
+  function run() { if (!iv) iv = setInterval(beat, 500); }
+  function hush() { rings.forEach(clearTimeout); rings = []; }
+  function start(sec, label, src) {
+    sec = clamp(Math.round(num(sec, 0)), 5, 10800); hush();
+    T = { end: nowMs() + sec * 1000, total: sec, left: 0, label: str(label || '', 60), src: sid(src || ''), rang: false };
+    write(KEY, T); run(); App.fx.feel('tick'); paint();
+  }
+  function pause() { if (st() !== 'run') return; T.left = Math.max(1, leftMs()); write(KEY, T); App.fx.feel('step'); paint(); }
+  function goOn() { if (st() !== 'paused') return; T.end = nowMs() + T.left; T.left = 0; write(KEY, T); run(); App.fx.feel('tick'); paint(); }
+  function more() {
+    var s = st(); if (s === 'idle') return; if (s === 'over') { start(60, T.label, T.src); return; }
+    if (T.left) T.left += 60000; else T.end += 60000; T.total += 60; write(KEY, T); App.fx.feel('step'); paint();
+  }
+  function again() { if (T) start(T.total, T.label, T.src); }
+  function stop() { if (!T) return; T = null; hush(); write(KEY, null); App.fx.feel('undo'); paint(); }
+  function ring() {
+    var n = 0, go = function () { if (st() !== 'over') return; App.fx.feel('ring'); if (++n < 3) rings.push(setTimeout(go, 1700)); };
+    hush(); go(); toast(T.label ? 'Time: ' + T.label : 'Time is up.', 7000);
+  }
+  function beat() {
+    var s = st();
+    if (s === 'over' && !T.rang) { T.rang = true; write(KEY, T); if (nowMs() - T.end < 90000) ring(); }
+    if (s === 'over' && nowMs() - T.end > 600000) { T = null; write(KEY, null); s = 'idle'; }
+    if (s === 'idle' || s === 'paused') { clearInterval(iv); iv = null; }
+    paint();
+  }
+
+  /* The screen stays on while a timer runs, as it does in a workout. Never behind "Lights out". */
+  function want() { return st() === 'run' && document.visibilityState === 'visible' && !$id('tdDark'); }
+  function stay() {
+    if (!navigator.wakeLock) return; if (!want()) { if (lock) { var x = lock; lock = null; x.release().catch(function () { /* gone already */ }); } return; }
+    if (lock || asking || nowMs() - no < 30000) return; asking = true;
+    navigator.wakeLock.request('screen').then(function (l) { asking = false; if (!want()) { l.release().catch(function () { /* gone */ }); return; } lock = l; if (l.addEventListener) l.addEventListener('release', function () { if (lock === l) lock = null; }); }, function () { asking = false; no = nowMs(); /* not here, or not now */ });
+  }
+
+  /* ---------- what shows it: the header, a step of the routine, the card of the block, the sheet ---------- */
+  function paint() {
+    var s = st(), t = shown(s), p = $id('hdrBell');
+    document.body.classList.toggle('bl-on', s !== 'idle');
+    if (p) {
+      p.hidden = s === 'idle';
+      if (p.getAttribute('data-t') !== s + t) { p.setAttribute('data-t', s + t); p.className = 'bl-pill ' + s; p.innerHTML = icon('clock', 15) + '<b>' + t + '</b>'; p.setAttribute('aria-label', s === 'over' ? 'The timer is over. Tap to clear it' : 'Timer: ' + t + (s === 'paused' ? ', paused' : ' left')); }
+    }
+    [].forEach.call(document.querySelectorAll('.bl-chip'), function (c) { var on = !!T && T.src === c.getAttribute('data-k'), b = c.lastChild, w = on ? t : fmt(+c.getAttribute('data-s') * 1000); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); if (b && b.textContent !== w) b.textContent = w; });
+    [].forEach.call(document.querySelectorAll('.bl-go'), function (c) { c.classList.toggle('on', s !== 'idle'); });
+    if (up && sheetOpen()) face(s);
+    stay();
+  }
+  function acts(s) {
+    var b = function (k, w, fn, main) { return '<button type="button" class="btn' + (main ? '' : ' ghost') + '" data-k="bl-' + k + '" onclick="App.bell.' + fn + '()"><span>' + w + '</span></button>'; };
+    return s === 'run' ? b('pause', 'Pause', 'pause') + b('more', '+1 min', 'more') + b('stop', 'Stop', 'stop')
+      : s === 'paused' ? b('go', 'Go on', 'goOn', true) + b('stop', 'Stop', 'stop')
+      : s === 'over' ? b('again', 'Again', 'again') + b('done', 'Done', 'stop', true) : '';
+  }
+  function html() {
+    var s = st();
+    return sheetHead('Timer', sub(s)) + '<div class="bl-face' + (s === 'over' ? ' over' : '') + '" id="blFace">' + ringSVG(pct(s), 208, s === 'run' || s === 'paused' ? fmt(leftMs()) : '0:00', word(s)) + '</div>' +
+      '<div class="bl-acts" id="blActs" data-s="' + s + '">' + acts(s) + '</div>' +
+      '<div class="chip-row bl-pre" role="group" aria-label="Start a timer">' + PRE.map(function (x) { return '<button type="button" class="chip" data-k="bl-p' + x + '" onclick="App.bell.start(' + x + ')">' + words(x) + '</button>'; }).join('') + '</div>' +
+      '<p class="muted bl-note">It rings while the app is open. A locked phone stays quiet.</p>';
+  }
+  function face(s) {
+    var f = $id('blFace'), a = $id('blActs'); if (!f || !a) return;
+    var rp = f.querySelector('.rp'), n = f.querySelector('.ring-txt .n'), d = f.querySelector('.ring-txt .d'), p = pct(s), t = s === 'run' || s === 'paused' ? fmt(leftMs()) : '0:00', h, k;
+    if (rp) { rp.style.strokeDashoffset = (+rp.getAttribute('data-c') * (1 - p / 100)).toFixed(1) + 'px'; rp.style.opacity = p > 0 ? '' : '0'; }
+    if (n && n.textContent !== t) n.textContent = t; if (d && d.textContent !== word(s)) d.textContent = word(s);
+    f.classList.toggle('over', s === 'over'); if (a.getAttribute('data-s') === s) return;
+    k = a.contains(document.activeElement); a.setAttribute('data-s', s); a.innerHTML = acts(s);      // other buttons: the keyboard stays in the row
+    h = document.querySelector('#sheet .sheet-head .sub'); if (h) h.textContent = sub(s); if (k && a.firstChild) a.firstChild.focus({ preventScroll: true });
+  }
+  function open() { openSheet(html(), { onClose: function () { up = false; } }); up = true; App.fx.feel('step'); }
+  function tap() { if (st() === 'over') stop(); else open(); }
+  /* The button on the card of the running block. */
+  function go() { return '<button type="button" class="bl-go' + (T ? ' on' : '') + '" data-k="v-timer" aria-label="Timer" title="Timer" onclick="App.bell.open()">' + icon('clock', 19) + '</button>'; }
+
+  /* A step that names a time: "2 minutes", "30 to 60 seconds" (the longer one), "Wait: 5 minutes". Two at most. */
+  function times(s) {
+    var re = /(\d{1,3})(?:\s*(?:to|-|–)\s*(\d{1,3}))?\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/gi, m, out = [], n, u;
+    while ((m = re.exec(s)) && out.length < 2) { n = +(m[2] || m[1]); u = m[3].charAt(0).toLowerCase(); n *= u === 's' ? 1 : u === 'm' ? 60 : 3600; if (n >= 10 && n <= 10800 && out.indexOf(n) < 0) out.push(n); }
+    return out;
+  }
+  function chips(text, key, label) {
+    var l = times(plain(text)); if (!l.length) return '';
+    return '<div class="bl-chips">' + l.map(function (sec) {
+      var k = sid(key + '-' + sec), on = !!T && T.src === k;
+      return '<button type="button" class="bl-chip' + (on ? ' on' : '') + '" data-k="' + k + '" data-s="' + sec + '" data-l="' + esc(str(label, 60)) + '" aria-pressed="' + on + '" title="Timer, ' + words(sec) + '" onclick="App.bell.from(this)">' + icon('clock', 14) + '<b>' + (on ? shown(st()) : fmt(sec * 1000)) + '</b></button>';
+    }).join('') + '</div>';
+  }
+  function from(el) { var k = el.getAttribute('data-k'); if (T && T.src === k) { stop(); return; } start(+el.getAttribute('data-s'), el.getAttribute('data-l'), k); }
+
+  /* ---------- the chime of the day ---------- */
+  function clk(m) { m = ((m % 1440) + 1440) % 1440; return (Math.floor(m / 60) % 12 || 12) + ':' + pad(m % 60); }
+  function watch() {
+    if (!S || !S.ui.onboarded) return;
+    var t = todayStr(), bs = blocksFor(t), n = nowMinute(), seen = read(DONE), quiet = first || S.ui.prefs.bell === false || !!$id('tdDark'), hit = null; first = false;
+    if (!isObj(seen) || seen.d !== t || !isObj(seen.k)) seen = { d: t, k: {} };
+    var card = document.querySelector('.td-live'), cur = bs.filter(function (b) { return n >= b.start && n < b.end; })[0]; if (card) card.classList.toggle('soon', !!cur && cur.end - n <= SOON);      // the card is not drawn again every minute
+    bs.forEach(function (b, i) {
+      var left = b.end - n, k;
+      if (left <= SOON && left >= SOON - 2 && b.end - b.start >= 15) k = b.end + 's'; else if (left <= 0 && left >= -1) k = b.end + 'o'; else return;
+      if (seen.k[k]) return; seen.k[k] = 1; hit = { soon: left > 0, left: left, b: b, nx: bs[i + 1] };
+    });
+    if (!hit) return; write(DONE, seen); if (quiet) return;      // opened in the middle of it: no noise for coming in
+    var b = hit.b, nx = hit.nx, say = hit.soon ? hit.left + ' min left: ' + b.name + '.' + (nx ? ' Then ' + nx.name + ' at ' + clk(nx.start) + '.' : ' Then lights out.')
+      : !nx ? 'Lights out.' : nx.start - b.end <= 1 ? nx.name + ' starts now.' : b.name + ' is over. ' + nx.name + ' at ' + clk(nx.start) + '.';
+    App.fx.feel(hit.soon ? 'soon' : 'over'); toast(say, 7000);
+    var c = document.querySelector('.td-live'); if (c) { c.classList.add('shift'); setTimeout(function () { c.classList.remove('shift'); }, 900); }
+  }
+
+  HOOKS.tick.push(watch); HOOKS.tick.push(function () { if (T) beat(); });
+  HOOKS.boot.push(function () { load(); if (T && !T.left) run(); paint(); watch();      // watch: what is on at the opening is known, and stays quiet
+    document.addEventListener('visibilitychange', function () { if (T) beat(); }); });
+  App.keys.t = function () { if (App.modal) return false; open(); };
+  return { open: open, tap: tap, start: start, pause: pause, goOn: goOn, more: more, again: again, stop: stop, from: from, chips: chips, go: go, times: times, state: st, watch: watch };
+}());
 
 /* ==== 30-train.js ==== */
 /* ============================================================
@@ -9148,9 +9342,9 @@ App.look = (function () {
     var L = App.look, b = S.plan.testBudget, ts = launchedTests(), n = shots(), spent = monthSpend(todayStr().slice(0, 7)), has = b.perMonth > 0, sum = 0, best = 0, who = null;
     ts.forEach(function (t) { sum = round2(sum + testTotals(t).profit); var r = testBestRun(t); if (r && r >= best) { best = r; who = t; } });
     var left = b.goalTests - n, used = has ? 100 * spent / b.perMonth : 0, over = has && spent > b.perMonth + 0.004, near = has && !over && used >= 80 - 1e-9, hit = best >= b.runTarget;
-    var notch = b.goalTests <= 48 && b.goalTests > 1 ? '<svg class="st-notch" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="46.5" fill="none" stroke-width="11" pathLength="' + b.goalTests * 10 + '" stroke-dasharray="1 9" stroke-dashoffset=".5" transform="rotate(-90 52 52)"/></svg>' : '';
+    var notch = b.goalTests <= 50 && b.goalTests > 1 ? '<svg class="st-notch" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="46.5" fill="none" stroke-width="11" pathLength="' + b.goalTests * 10 + '" stroke-dasharray="1 9" stroke-dashoffset=".5" transform="rotate(-90 52 52)"/></svg>' : '';
     return L.hero({ cls: 'st-hero', phase: 'Find the one',
-      big: n ? L.big(String(n), left < 0 ? 'launched' : 'of ' + b.goalTests + ' launched') : L.big(plural(b.goalTests, 'shot')), lines: [n ? paceLine(b.goalTests - n) : 'One product. ' + plural(b.runTarget, 'green day') + ' in a row.'],
+      big: '<button type="button" class="st-goal" data-k="shots" aria-label="' + (n ? n + ' of ' + b.goalTests + ' launched' : plural(b.goalTests, 'shot')) + '. Change how many" ' + call('openShots') + '>' + (n ? L.big(String(n), left < 0 ? 'launched' : 'of ' + b.goalTests + ' launched') : L.big(plural(b.goalTests, 'shot'))) + icon('edit', 17) + '</button>', lines: [n ? paceLine(b.goalTests - n) : 'One product. ' + plural(b.runTarget, 'green day') + ' in a row.'],
       ring: '<div class="st-ring">' + ringSVG(100 * n / b.goalTests, L.ring(), String(n && left > 0 ? left : n), n && left > 0 ? 'to go' : 'launched', 'st-ring') + notch + '</div>',
       body: '<div class="st-run' + (hit ? ' hit' : '') + '"><div class="st-rh"><span class="lbl">Best green run</span>' + (who ? '<span class="st-who">' + esc(nameOf(who)) + '</span>' : '') + '<b class="disp"><span data-cu="st-best">' + best + '</span> <small>/ ' + b.runTarget + '</small></b></div>' + flames(best, b.runTarget) + '</div>',
       foot: none ? '' : '<div class="st-two"><div><div class="lbl">This month</div><div class="disp st-n">' + brief(spent) + (has ? ' <small>/ ' + cash(b.perMonth) + '</small>' : '') + '</div>' + (has ? '<div class="bar' + (over || near ? ' st-hot' : '') + '"><i data-tw="st-month" style="width:' + clamp(used, 0, 100).toFixed(1) + '%"></i></div>' : '<div class="muted">in ads</div>') + '</div>' +
@@ -9388,6 +9582,29 @@ App.look = (function () {
     var t = sheetTest('cost'); if (!t) return; var a = parseNum(val('st-price')), b = parseNum(val('st-unitCost')); if (!(a > 0)) { fail('price', 'Type the price, like 45.50.'); return; } if (!(b > 0)) { fail('unitCost', 'Type your cost, like 12.50.'); return; }
     if (b >= a) { fail('unitCost', 'The cost has to stay under the price.'); return; } t = put(Object.assign(clone(t), { price: round2(a), unitCost: round2(b) })); shut(t.id); App.fx.feel('tick'); toast('Saved. Every day counts with it now.');
   }
+  /* How many shots the year has: the number on top of STORE. The one of Settings, and what hangs on it moves along the same way. */
+  var SHOTS = [24, 36, 50];
+  function shotsHtml() {
+    return head('Your shots', 'How many products you test in one year.') + '<div class="chip-row st-pick">' + SHOTS.map(function (n) { return '<button type="button" class="chip" data-n="' + n + '" ' + call('pickShots', n) + '>' + n + '</button>'; }).join('') + '</div>' +
+      '<div class="st-nums">' + numTile('st-shots', 'Shots', String(goal()), { on: 'liveShots', wide: true, last: true, hint: 'Any number, 1 to 500' }) + '</div><p class="small muted mt12" id="stShots"></p>' +
+      '<div id="stErr" class="st-err" role="alert" hidden></div><div class="sheet-foot"><button type="button" class="btn big" ' + call('saveShots') + '><span>Save</span></button></div>';
+  }
+  function shotsNo() { var n = parseNum(val('st-shots')); return n >= 1 && n <= 500 && n % 1 === 0 ? n : 0; }
+  /* What a number asks for, before it is saved. */
+  function shotsSay(n) {
+    var b = S.plan.testBudget, ys = years(), p = posFor(todayStr()), inY = p.phase === 'in' && p.cycle.kind === 'year' ? p.cycle : null, y = inY || ys.filter(function (c) { return !yearOver(c); })[0], per, pays = n, e; if (!n || !y) return '';
+    per = Math.ceil(n / (ys[0].weeks || 12)); e = cycleEnd(y);
+    if (b.perMonth > 0 && b.perTest > 0) pays = inY ? shots() + Math.max(0, Math.floor(freeMoney(e) / b.perTest)) : Math.floor(b.perMonth * ((+e.slice(0, 4) - +y.start.slice(0, 4)) * 12 + (+e.slice(5, 7)) - (+y.start.slice(5, 7)) + 1) / b.perTest);
+    return '<b>' + plural(per, 'test') + ' a week.</b> ' + (b.creativesPerTest ? plural(per * b.creativesPerTest, 'new ad') + ' a week. ' : '') + (pays < n ? 'Your ' + cash(b.perMonth) + ' a month pays for ' + pays + '. The other ' + (n - pays) + ' cost up to ' + cash((n - pays) * b.perTest) + ' more.' : '');
+  }
+  function paintShots() { var n = shotsNo(), e = $id('stShots'); if (!e) return; e.innerHTML = shotsSay(n); $id('sheet').querySelectorAll('[data-n]').forEach(function (x) { var y = +x.getAttribute('data-n') === n; x.classList.toggle('on', y); x.setAttribute('aria-pressed', y); }); }
+  function openShots() { show({ kind: 'shots' }, shotsHtml()); paintShots(); }
+  function pickShots(n) { $id('st-shots').value = n; fail(); paintShots(); App.fx.feel('tick'); }
+  function saveShots() {
+    var n = shotsNo(), b = S.plan.testBudget, was, said, later; if (!ctx || ctx.kind !== 'shots') return; if (!n) { fail('shots', 'A whole number from 1 to 500.'); return; }
+    if (n === b.goalTests) { App.closeSheet(); return; } was = testsNow(); b.goalTests = n; said = testsFollow(was); later = planChanged(); App.closeSheet(); App.fx.feel('tick');
+    said = plural(n, 'shot') + '.' + (said ? ' ' + said : '') + (later ? ' From ' + nextFrom() + ' on.' : ''); toast(said, Math.max(3400, 55 * said.length));
+  }
   function days() { var t = sheetTest('detail'); if (!t) return; var y = $id('sheet').scrollTop; setSheet(detailHtml(t, true)); $id('sheet').scrollTop = y; }
   function reopen(id, btn) { var t = testById(sid(id)); if (!t || !t.result || !App.arm(btn, 'st-re-' + t.id)) return; put(Object.assign(clone(t), { result: null, closedOn: '', grade: '', against: '' })); shut(t.id); App.fx.feel('undo'); toast('Open again. The lesson stays.'); }
   function unlaunch(id, btn) { var t = testById(sid(id)); if (!t || !canUnlaunch(t) || !App.arm(btn, 'st-un-' + t.id) || !unlaunchTest(t)) return; App.closeSheet(); App.fx.feel('undo'); toast('Back to an idea.'); }
@@ -9402,20 +9619,20 @@ App.look = (function () {
   function choiceHtml() {
     return head('Which test?', 'Four numbers each') + '<div class="tiles">' + running().map(function (t) { var d = dayOf(t, todayStr()); return '<button type="button" class="tile wide' + (d ? ' on' : '') + '" ' + call('openLog', t.id, '', 'q') + '><span class="st-no">' + testNumber(t) + '</span><span class="grow"><span class="tl st-rn">' + esc(nameOf(t)) + '</span><span class="ts">' + (d ? 'Today is in: ' + signed(dayProfit(t, d)) : 'Today is open') + '</span></span>' + icon(d ? 'check' : 'chevR', 18) + '</button>'; }).join('') + '</div>';
   }
-  App.store = { hunt: hunt, owed: owed, quick: quick, openNew: openNew, openLog: openLog, openClose: openClose, openDetail: openDetail, day: day, live: live, saveLog: saveLog, rmDay: rmDay, liveNew: liveNew, openCost: openCost, saveCost: saveCost, retype: function () { fail(); }, del: del, pick: pick, next: next, days: days, reopen: reopen, unlaunch: unlaunch,
+  App.store = { hunt: hunt, owed: owed, quick: quick, openNew: openNew, openLog: openLog, openClose: openClose, openDetail: openDetail, day: day, live: live, saveLog: saveLog, rmDay: rmDay, liveNew: liveNew, openCost: openCost, saveCost: saveCost, openShots: openShots, pickShots: pickShots, liveShots: function () { fail(); paintShots(); }, saveShots: saveShots, retype: function () { fail(); }, del: del, pick: pick, next: next, days: days, reopen: reopen, unlaunch: unlaunch,
     lesson: function () { if (ctx && ctx.kind === 'close') typed('st-close-' + ctx.id, { v: $id('st-lesson').value }); }, more: function () { allPast = true; App.refresh(); App.fx.feel('step'); } };
   App.tabKeys.store = { n: function () { openNew(); } };
   /* Enter walks through the fields, then saves or lands on the button to hold. */
   document.addEventListener('keydown', function (e) {
     var a = document.activeElement; if (e.key !== 'Enter' || e.isComposing || !ctx || !sheetOpen() || !a || a.tagName !== 'INPUT') return; e.preventDefault(); if (e.repeat) return;
     var all = Array.prototype.filter.call($id('sheet').querySelectorAll('input'), function (n) { return n.getClientRects().length > 0; }), n = all[all.indexOf(a) + 1]; if (n) { n.focus(); return; }
-    if (ctx.kind === 'log') { saveLog(); return; } if (ctx.kind === 'cost') { saveCost(); return; } var b = $id('sheet').querySelector('[data-hold]'); if (b) b.focus();
+    if (ctx.kind === 'log') { saveLog(); return; } if (ctx.kind === 'cost') { saveCost(); return; } if (ctx.kind === 'shots') { saveShots(); return; } var b = $id('sheet').querySelector('[data-hold]'); if (b) b.focus();
   });
   HOOKS.adopted.push(function () { if (ctx && ctx.id && sheetOpen()) sheetTest(ctx.kind); });
   /* The other device wrote something about the test that is open here. */
   HOOKS.news.push(function () {
     var k = ctx && sheetOpen() ? ctx.kind : '', t = k && ctx.id ? sheetTest(k) : null;
-    if (k === 'new' && !ctx.id) { freshen($id('sheet'), newHtml(null, blank())); paintNew(); } if (k === 'choice') { if (running().length > 1) resetSheet(choiceHtml()); else App.closeSheet(); } if (!t) return;
+    if (k === 'new' && !ctx.id) { freshen($id('sheet'), newHtml(null, blank())); paintNew(); } if (k === 'shots') { freshen($id('sheet'), shotsHtml()); paintShots(); } if (k === 'choice') { if (running().length > 1) resetSheet(choiceHtml()); else App.closeSheet(); } if (!t) return;
     if ((k === 'new' && t.launched) || (k === 'close' && t.result === 'killed')) { App.closeSheet(); toast(k === 'new' ? 'Launched on your other device.' : 'Killed on your other device.', 3000); }
     else if (k === 'new') { freshen($id('sheet'), newHtml(t, t)); paintNew(); } else if (k === 'log') { freshen($id('sheet'), logHtml(t)); live(); } else if (k === 'cost') freshen($id('sheet'), costHtml(t));
     else if (k === 'close') { freshen($id('sheet'), closeHtml(t, typed('st-close-' + t.id))); $id('stEnd').innerHTML = endHtml(t); paintClose(t); }
@@ -13702,7 +13919,7 @@ App.clips = (function () {
     goal: ['The goal', 'target', goalWord, goalHtml], train: ['Training', 'lift', trainWord, trainHtml], why: ['Your why', 'heart', whyWords, whyHtml], night: ['The night close', 'moon', function () { return 'Minimum: ' + S.plan.minimum.length; }, nightHtml],
     vision: ['Vision 6', 'play', visionWord, visionHtml], app: ['Updates', 'star', appWord, function () { return '<div class="se-keep">' + App.keep.html('app') + '</div>'; }], data: ['Your data', 'shield', dataWord, dataHtml]
   };
-  var GROUPS = [['The plan', ['day', 'skin', 'promises', 'goal', 'train', 'why', 'night']], ['The app', ['sound', 'vision', 'app']], ['', ['data']]];
+  var GROUPS = [['The plan', ['day', 'skin', 'promises', 'goal', 'train', 'why', 'night']], ['The app', ['sound', 'bell', 'vision', 'app']], ['', ['data']]];
   function has(id) { return id === 'vision' ? !!App.vision || !!S.posts.length : id === 'app' ? !!(App.keep && App.keep.html) : !!Object.prototype.hasOwnProperty.call(PAGES, String(id)); }
 
   /* ---------- small helpers ---------- */
@@ -13815,6 +14032,7 @@ App.clips = (function () {
   function pageHtml() { var p = PAGES[cur]; return '<div class="se-pg p-' + cur + '"><h2 class="se-big">' + p[0] + (cur === 'vision' ? '' : '<span data-v="' + cur + '"></span>') + '</h2>' + p[3]() + '</div>'; }
   function entry(id) {
     if (id === 'sound') { var y = S.ui.prefs.mute !== true; return '<button type="button" class="se-e" data-k="snd" aria-pressed="' + y + '" ' + on('sound') + '><span class="se-ic">' + icon('sound', 19) + '</span><span class="se-n">Sound and vibration</span><span class="switch' + (y ? ' on' : '') + '"></span></button>'; }
+    if (id === 'bell') { var z = S.ui.prefs.bell !== false; return '<button type="button" class="se-e" data-k="bel" aria-pressed="' + z + '" ' + on('bell') + '><span class="se-ic">' + icon('clock', 19) + '</span><span class="se-n">Chime at 10 min left</span><span class="switch' + (z ? ' on' : '') + '"></span></button>'; }
     var p = PAGES[id], me = id === cur && wide(); return '<button type="button" class="se-e' + (me ? ' on' : '') + '" data-k="pg-' + id + '"' + (me ? ' aria-current="page"' : '') + ' ' + on('go', id) + '><span class="se-ic">' + icon(p[1], 19) + '</span><span class="se-n">' + p[0] + '</span><span class="se-v" data-v="' + id + '"></span><span class="se-go">' + icon('chevR', 15) + '</span></button>';
   }
   function listHtml() {
@@ -13822,7 +14040,7 @@ App.clips = (function () {
     return '<div class="se-ls"><button type="button" class="se-me" data-k="me" ' + on('go', 'data') + '><span class="se-rk" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="seRk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f1f"/><stop offset="1" stop-color="#ffc233"/></linearGradient></defs><circle cx="32" cy="32" r="27" class="t"/><circle cx="32" cy="32" r="27" stroke="url(#seRk)" class="p" stroke-dasharray="' + len.toFixed(1) + '" stroke-dashoffset="' + (len * (1 - clamp(l.pct, 2, 100) / 100)).toFixed(1) + '" transform="rotate(-90 32 32)"/></svg>' + icon('hammer', 25) + '</span>' +
       '<span class="grow"><b>' + esc(l.name) + '</b><span class="se-wh">' + esc(whereWords()) + '</span><span class="se-ac"><i></i><span></span></span></span><span class="se-xp"><b>' + l.xp + '</b> XP</span></button>' +
       '<button type="button" class="se-ai' + (me ? ' on' : '') + '" data-k="pg-ai"' + (me ? ' aria-current="page"' : '') + ' ' + on('go', 'ai') + '><span class="se-ic' + (spark ? ' own' : '') + '">' + (spark || icon('spark', 23)) + '</span><span class="grow"><b>AI</b><small>' + (App.mind ? 'Claude, 4K photos, your calendar and store.' : 'Claude, in your app.') + '</small></span><span class="se-v" data-v="ai"></span><span class="se-go">' + icon('chevR', 15) + '</span></button>' +
-      GROUPS.map(function (g) { return (g[0] ? '<h2 class="sec">' + g[0] + ' <span class="ln"></span></h2>' : '') + '<div class="se-box se-g">' + g[1].map(function (id) { return id === 'sound' || has(id) ? entry(id) : ''; }).join('') + '</div>'; }).join('') + '</div>';
+      GROUPS.map(function (g) { return (g[0] ? '<h2 class="sec">' + g[0] + ' <span class="ln"></span></h2>' : '') + '<div class="se-box se-g">' + g[1].map(function (id) { return id === 'sound' || id === 'bell' || has(id) ? entry(id) : ''; }).join('') + '</div>'; }).join('') + '</div>';
   }
 
   /* ---------- who and where, and what each row says ---------- */
@@ -14338,6 +14556,7 @@ App.clips = (function () {
     onboard: onboard, redraw: draw, bump: bump, budget: budget, why: why, word: word, trainDay: trainDay, session: sessionForm, weeks: weeksForm, fresh: draw, promise: promiseForm, year: yearForm, ramp: rampForm, block: blockForm, lights: lightsForm, min: minForm, erase: erase,
     load: function () { pick(ask); }, apply: function () { apply(); }, bringOld: bringOld, obLoad: obLoad, obBasic: obBasic, obDone: obDone,
     sound: function () { S.ui.prefs.mute = S.ui.prefs.mute !== true; save(); flipped('snd', !S.ui.prefs.mute); App.fx.feel('seal'); },
+    bell: function () { S.ui.prefs.bell = S.ui.prefs.bell === false; save(); flipped('bel', S.ui.prefs.bell); App.fx.feel(S.ui.prefs.bell ? 'soon' : 'step'); },
     v6quiet: function () { S.ui.prefs.v6quiet = S.ui.prefs.v6quiet !== true; save(); flipped('v6m', !S.ui.prefs.v6quiet); App.fx.feel('step'); },
     /* 4K costs credits: it cannot be switched on where it does nothing. Off works everywhere. */
     k4: function () { if (!k4able()) { App.fx.feel('nope'); return toast(k4why()); } App.mind.switch('ai4k'); flipped('v64k', S.ui.prefs.ai4k !== false); },
@@ -14396,9 +14615,15 @@ App.clips = (function () {
    Settings asks for its parts with App.keep.html('data') and App.keep.html('app').
    Prefix .kp-   Namespace App.keep
    ============================================================ */
-var APP_VERSION = '2026-12-31';      // the day this version was made. A second one on the same day gets a letter: 2026-12-27b
+var APP_VERSION = '2026-12-31b';     // the day this version was made. A second one on the same day gets a letter: 2026-12-27b
 /* Newest first. Only what is really there, one line each, in words the owner uses. */
 var NEWS = [
+  { v: '2026-12-31b', items: [
+    ['clock', 'A chime before a block ends', '10 minutes before, and when it is over. It says what comes next. Off in Settings.'],
+    ['clock', 'A timer for anything', 'Tap the clock on the block that runs, or a time on a step of your routine. It rings when it is over.'],
+    ['sun', 'What runs now comes first', 'On your phone the block of the hour stands right under the top.'],
+    ['target', 'Change your shots', 'Tap the number on top of STORE: 24, 36, 50 or your own. The week and the ads move along.']
+  ] },
   { v: '2026-12-31', items: [
     ['phone', 'The home screen app keeps your devices the same', 'Settings, Your data: sign in on your phone and your computer. Works offline too and catches up.']
   ] },
