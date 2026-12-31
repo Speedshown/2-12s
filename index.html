@@ -15,6 +15,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="li-sync" content="https://ierfoayixfmiqnloosrj.supabase.co" data-key="sb_publishable_kTuOoCf1Yv4Ho86L15uJ5w_J4W0JcqT">
 <style>
 /* ============================================================
    2-12'S design system: THE FORGE
@@ -13964,10 +13965,10 @@ App.clips = (function () {
     var bad = storeTrouble(), at_ = when(S.ui.lastBackup), some = hasData(), due = some && backupDue(), old = _hold !== 'unread' && asideTexts().length, v1 = v1Peek() && !S.ui.v1;
     return sect(hosted() ? 'Your account' : 'This device', '', (bad ? '<div class="banner red" id="seBad"><span class="b-ic">' + icon('x', 19) + '</span><div class="grow"><b>Not saved.</b> ' + esc(bad) + (_hold === 'unread' ? '<button type="button" class="btn sm mt8" onclick="App.takeAside().then(App.settings.redraw)">Download it</button>' : '') + '</div></div>'
       : hosted() && App.cloud.settingsHTML ? App.cloud.settingsHTML()
-      : '<div class="se-ok"><span class="se-tick">' + icon('check', 16) + '</span><div class="grow"><b>Saved in this browser</b><div class="muted">' + (App.persisted === false ? 'Only here. The browser may clear it when space runs out. A backup is your safety.' : 'Only here, on this device. Nothing is sent anywhere.') + '</div></div></div>') + (some ? tally(S, media(S)) : ''), '', 'pad se-data') +
+      : '<div class="se-ok"><span class="se-tick">' + icon('check', 16) + '</span><div class="grow"><b>Saved in this browser</b><div class="muted">' + (App.persisted === false ? 'Only here. The browser may clear it when space runs out. A backup is your safety.' : 'Only here, on this device. Nothing is sent anywhere.') + '</div></div></div>' + (App.supa && App.supa.can ? '<button type="button" class="btn" data-k="su-in" onclick="App.supa.sheet()"><span>Sync with my other device</span></button>' : '')) + (some ? tally(S, media(S)) : ''), '', 'pad se-data') +
       (!mine && App.keep && App.keep.html ? sect('Safe copies', '', App.keep.html('data'), '', 'pad se-keep') : '') +
       sect('Backup file', '', '<button type="button" class="btn big" data-k="bk" ' + on('backup') + '>' + icon('download', 20) + '<span>Back up</span></button><p class="se-last' + (due ? ' due' : '') + '">' + (at_ ? 'Last backup: ' + esc(at_) + '.' + (due ? ' Over a week ago.' : '') : 'No backup yet. One file brings everything back.') + (at_ && App.backupLeft ? '<br>' + App.backupLeftLine() : '') + '</p>' +
-      '<button type="button" class="btn ghost" data-k="ld" ' + on('load') + '>' + icon('upload', 18) + 'Load a file</button>' + (App.site ? '<p class="se-last">Another device, or your Claude link: Back up there, then Load the file here.</p>' : ''), '', 'pad') +
+      '<button type="button" class="btn ghost" data-k="ld" ' + on('load') + '>' + icon('upload', 18) + 'Load a file</button>' + (App.site ? '<p class="se-last">' + (App.supa && App.supa.can ? 'From your Claude link: Back up there, then Load the file here.' : 'Another device, or your Claude link: Back up there, then Load the file here.') + '</p>' : ''), '', 'pad') +
       (old || v1 ? sect('Left over', '', (old ? '<div class="se-old"><div class="grow"><b>Saved data that could not be read</b><div class="muted">It was kept, not deleted.</div></div><button type="button" class="btn ghost sm" data-k="aside" onclick="App.takeAside()">Download it</button></div>' : '') +
       (v1 ? '<div class="se-old"><div class="grow"><b>Your old app is here too</b><div class="muted">Bring its body weight and training. It stays as it is.</div></div><button type="button" class="btn ghost sm" data-k="v1" ' + on('importOld') + '>Bring it</button></div>' : '')) : '') + quiet('er', 'Erase everything', on('erase'));
   }
@@ -14309,7 +14310,7 @@ App.clips = (function () {
     var m = document.querySelector('.hdr .mark'), old = v1Peek() && !S.ui.v1; if (sheetOpen()) App.closeSheet(); drop(); deep = landed = false; fm = null; ob = { v1: false, busy: false, timer: null };
     room('', '<div class="se-mark"><span></span><span></span>' + (m ? m.outerHTML.replace(/\bhg\b/g, 'seHg') : '') + '</div><div class="se-mid"><h1>Two years<br><em>in 24 weeks.</em></h1><p>Seal the day. Win the week.</p>' + App.game.bladeSVG(16) + '</div><div class="se-acts"><div class="se-err" id="seOb" role="alert"></div>' +
       (old ? '<button type="button" class="rule tappable" id="seV1" aria-pressed="false" ' + on('bringOld') + '><span class="r-ic">' + icon('refresh', 20) + '</span><span class="grow"><span class="r-title">Your old app is here</span><span class="r-sub">Bring its body weight and training.</span></span><span class="r-check">' + icon('check', 16) + '</span></button>' : '') +
-      '<div class="se-two"><button type="button" class="btn big" data-k="ob-load" ' + on('obLoad') + '>' + icon('upload', 20) + '<span>' + (App.site ? 'Load my backup' : 'Load my setup file') + '</span></button><button type="button" class="btn big ghost" data-k="ob-basic" ' + on('obBasic') + '><span>Start with the basic plan</span></button></div><p class="se-foot">' + (hosted() && App.cloud.state === 'live' ? 'Saved to your account. Only you see it.' : storeTrouble() ? '' : 'It all stays on this device.') + '</p></div>');
+      '<div class="se-two"><button type="button" class="btn big" data-k="ob-load" ' + on('obLoad') + '>' + icon('upload', 20) + '<span>' + (App.site ? 'Load my backup' : 'Load my setup file') + '</span></button><button type="button" class="btn big ghost" data-k="ob-basic" ' + on('obBasic') + '><span>Start with the basic plan</span></button></div>' + (App.supa && App.supa.can && !App.supa.on ? '<button type="button" class="link-btn" data-k="ob-sync" onclick="App.supa.sheet()">My plan is on another device: sign in</button>' : '') + '<p class="se-foot">' + (hosted() && App.cloud.state === 'live' ? 'Saved to your account. Only you see it.' : storeTrouble() ? '' : 'It all stays on this device.') + '</p></div>');
     $id('seOb').textContent = storeTrouble() || (App.loadError && asideTexts().length ? 'Your saved data could not be read. It is kept in Settings. Got a backup? Load it here.' : '');
   }
   function say(w) { var e = $id('seOb'); if (e) e.textContent = w; App.fx.feel('nope'); }
@@ -14395,9 +14396,12 @@ App.clips = (function () {
    Settings asks for its parts with App.keep.html('data') and App.keep.html('app').
    Prefix .kp-   Namespace App.keep
    ============================================================ */
-var APP_VERSION = '2026-12-30c';      // the day this version was made. A second one on the same day gets a letter: 2026-12-27b
+var APP_VERSION = '2026-12-31';      // the day this version was made. A second one on the same day gets a letter: 2026-12-27b
 /* Newest first. Only what is really there, one line each, in words the owner uses. */
 var NEWS = [
+  { v: '2026-12-31', items: [
+    ['phone', 'The home screen app keeps your devices the same', 'Settings, Your data: sign in on your phone and your computer. Works offline too and catches up.']
+  ] },
   { v: '2026-12-30c', items: [
     ['star', 'Make it 4K works to the end', 'The app now finds the photo it paid for and brings it here.']
   ] },
@@ -14991,6 +14995,152 @@ var NEWS = [
   App.locked = { open: open, close: close, button: button, done: done, away: away, tick: tick, again: again };
 })();
 
+/* ==== 84-supa.js ==== */
+/* ============================================================
+   SYNC ON ITS OWN ADDRESS (App.supa). 85-cloud.js keeps two devices in step and does not care whose database it is. On the Claude link that is the
+   one of the artifact. Here, on GitHub Pages, it is a small Supabase project of the owner: this file gives it the same three things, db, user and assets.
+   Nothing runs without the mark li-sync in the page (build.mjs --site, from private/site.json) and somebody who signed in on this device.
+
+   The key in the mark is the publishable one: it opens nothing by itself. Every row and file belongs to a user, and the rules in src/site/setup.sql show it to
+   nobody else. The password goes to the sign in and is kept nowhere. What stays is the session: in IndexedDB, never in localStorage, which holds only
+   that somebody is signed in, and who.
+
+   Hearing from the account: it asks for what is newer than the last thing it saw. Every 4 seconds while somebody uses the page, every 20 when it only lies there, never when it is hidden.
+   ============================================================ */
+(function () {
+  App.site = !!document.querySelector('meta[name="li-site"]') && !(window.claude && typeof window.claude.use === 'function');
+  var mark = App.site && document.querySelector('meta[name="li-sync"]'), URL_ = mark ? String(mark.content).replace(/\/+$/, '') : '', KEY = mark ? String(mark.getAttribute('data-key') || '') : '';
+  var FLAG = 'li_sync_v1', BUCKET = 'li-files', PAGE = 1000, who = null; try { who = JSON.parse(localStorage.getItem(FLAG) || 'null'); } catch (e) { who = null; }
+  if (!isObj(who) || !/^[0-9a-f-]{36}$/i.test(who.id)) who = null;
+  var A = App.supa = { can: !!(URL_ && KEY), on: !!(URL_ && KEY && who), id: who ? who.id : '', out: false, mail: who ? String(who.mail || '') : '' }; if (!A.can) return;
+  var T = isObj(window.__liSupaTest) ? window.__liSupaTest : {}, QUICK = T.quick || 4000, SLOW = T.slow || 20000;
+  var err = function (code, message) { return { code: code, message: message || code }; }, copy = function (x) { return JSON.parse(JSON.stringify(x)); };
+
+  /* ---------- a small store of its own: the session, and the files that came from the account ---------- */
+  var dbp = null, mem = {};
+  function idb() { return dbp || (dbp = new Promise(function (res, rej) { try { var r = indexedDB.open('li_sync', 1); r.onupgradeneeded = function () { r.result.createObjectStore('s'); r.result.createObjectStore('f'); }; r.onsuccess = function () { res(r.result); }; r.onerror = r.onblocked = function () { rej(new Error('no store')); }; } catch (e) { rej(e); } })); }
+  function run(st, mode, fn) { return idb().then(function (d) { return new Promise(function (res, rej) { var t = d.transaction(st, mode), q = fn(t.objectStore(st)); t.oncomplete = function () { res(q ? q.result : undefined); }; t.onerror = t.onabort = function () { rej(t.error); }; }); }); }
+
+  /* ---------- the session ---------- */
+  var ses = null, sesP = null, fresh = null;      // { a: access token, r: refresh token, x: good until }
+  function session() { return ses ? Promise.resolve(ses) : sesP || (sesP = run('s', 'readonly', function (s) { return s.get('session'); }).catch(function () { return null; }).then(function (v) { sesP = null; return (ses = ses || v || mem.s || null); })); }
+  function hold(j) { ses = { a: String(j.access_token), r: String(j.refresh_token), x: Date.now() + Math.max(60, num(j.expires_in, 3600)) * 1000 }; mem.s = ses; return run('s', 'readwrite', function (s) { return s.put(ses, 'session'); }).catch(function () { /* for this visit */ }).then(function () { return ses; }); }
+  function call(path, o, ms) {
+    var ac = new AbortController(), tm = ms ? setTimeout(function () { ac.abort(); }, ms) : 0; o.signal = ac.signal; o.cache = 'no-store';
+    return fetch(URL_ + path, o).then(function (r) { return o.blob && r.ok ? r.blob().then(function (b) { return { ok: true, status: r.status, body: b }; }) : r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; } return { ok: r.ok, status: r.status, body: j }; }); }, function () { throw err('unavailable', 'no answer'); })
+      .then(function (v) { clearTimeout(tm); return v; }, function (e) { clearTimeout(tm); throw e && e.code && typeof e.code === 'string' ? e : err('unavailable'); });
+  }
+  function auth(grant, body) { return call('/auth/v1/token?grant_type=' + grant, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, 20000); }
+  /* One at a time, also between two tabs: whoever comes second finds the new session in the store. */
+  function renew(old) {
+    if (fresh) return fresh; var lock = navigator.locks && navigator.locks.request ? function (fn) { return navigator.locks.request('li_sync', fn); } : function (fn) { return fn(); };
+    var p = fresh = Promise.resolve(lock(function () {
+      return run('s', 'readonly', function (s) { return s.get('session'); }).catch(function () { return null; }).then(function (v) {
+        if (v && v.a !== old.a && v.x > Date.now() + 60000) return (ses = v); var use = v && v.r ? v : old;
+        return auth('refresh_token', { refresh_token: use.r }).then(function (r) { if (r.ok && r.body && r.body.access_token) return hold(r.body); if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) { left(); throw err('signed_out'); } throw err('unavailable'); });
+      });
+    })); p.then(function () { fresh = null; }, function () { fresh = null; }); return p;
+  }
+  function token() { if (A.out) return Promise.reject(err('unavailable', 'signed out')); return session().then(function (s) { if (!s) { left(); throw err('signed_out'); } return s.x > Date.now() + 60000 ? s : renew(s); }); }
+  /* The account let go of this device: the password changed, or it was signed out elsewhere. Nothing is lost, it waits here like without a connection. */
+  function left() { if (A.out) return; A.out = true; clearTimeout(timer); if (App.cloud && App.cloud.signedOut) App.cloud.signedOut(); }
+
+  function why(r) {
+    var b = isObj(r.body) ? r.body : {}, st = num(+b.statusCode, 0) || r.status, t = String(b.message || b.error || b.msg || ''), c = String(b.code || '');
+    if (c === '25006' || c === '53100' || st === 402 || st === 507 || /quota|read-only/i.test(t)) return err('quota_exceeded', t); if (st === 413 || /maximum allowed size/i.test(t)) return err('too_large', t); if (st === 429) return err('resource_exhausted', t);
+    if (st === 415) return err('unsupported_type', t); if (st === 400 || st === 403 || st === 409 || st === 422) return err('invalid_argument', t); return err('unavailable', t);
+  }
+  function req(path, o, ms, again) {
+    return token().then(function (s) { var h = Object.assign({ apikey: KEY, Authorization: 'Bearer ' + s.a }, o.headers || {}); return call(path, Object.assign({}, o, { headers: h }), ms).then(function (r) {
+      if (r.ok) return r.body; var exp = r.status === 401 || (r.status === 400 && isObj(r.body) && /jwt|exp/i.test(String(r.body.message || '')) && String(r.body.statusCode) === '403'); if (exp && !again) return renew(s).then(function () { return req(path, o, ms, true); }); if (r.status === 401) throw err('unavailable'); throw why(r); }); });
+  }
+
+  /* ---------- the documents: a copy of all of them, and what is newer ---------- */
+  var docs = {}, cursor = 0, moved = 0, whole = false, listeners = [], timer = 0, asking = null, fails = 0, used = Date.now();
+  var enc = encodeURIComponent, ROOT = who ? 'data/users/' + who.id : '';
+  function colOf(p) { return p.slice(0, p.lastIndexOf('/')); }
+  function take(rows) { rows.forEach(function (r) { var d = docs[r.path]; if (r.at > cursor) { cursor = r.at; moved = Date.now(); } if (!d || r.at > d.at) docs[r.path] = { at: r.at, data: r.data }; }); }
+  /* Two saves of the same moment may show up in the wrong order: for half a minute after news it looks back a little. */
+  function pull() {
+    if (asking) return asking; var from = whole ? (Date.now() - moved < 30000 ? cursor - 20e6 : cursor) : 0, got = [];
+    var p = asking = (function page(after) { return req('/rest/v1/li_docs?select=path,data,at&order=path.asc&limit=' + PAGE + (from ? '&at=gt.' + from : '') + (after ? '&path=gt.' + enc(after) : ''), { method: 'GET' }, 30000).then(function (l) { if (!Array.isArray(l)) throw err('unavailable'); got = got.concat(l); return l.length >= PAGE ? page(l[l.length - 1].path) : null; }); })('')
+      .then(function () { take(got); whole = true; fails = 0; emit(); }); p.then(function () { asking = null; }, function () { asking = null; fails++; }); return p;
+  }
+  function next() { clearTimeout(timer); if (A.out || document.hidden && whole) return; timer = setTimeout(beat, fails ? Math.min(60000, 2000 * Math.pow(2, Math.min(5, fails))) : Date.now() - used < 180000 ? QUICK : SLOW); }
+  function beat() { clearTimeout(timer); pull().then(next, next); }
+  function snap(path, d) { return { id: path.slice(path.lastIndexOf('/') + 1), exists: !!d, data: function () { return d ? copy(d.data) : undefined; }, metadata: { fromCache: false, hasPendingWrites: false } }; }
+  function pick(q) { var l = Object.keys(docs).filter(function (p) { return colOf(p) === q.col; }), k = function (p) { return String(docs[p].data && docs[p].data.k); }; if (q.lt !== undefined) l = l.filter(function (p) { return k(p) < q.lt; }); if (q.by) l.sort(function (a, b) { return k(a) < k(b) ? 1 : k(a) > k(b) ? -1 : 0; }); return q.n ? l.slice(0, q.n) : l; }
+  function shot(paths, ch) { var l = paths.map(function (p) { return snap(p, docs[p]); }); return { docs: l, size: l.length, empty: !l.length, metadata: { fromCache: false, hasPendingWrites: false }, docChanges: function () { return ch; } }; }
+  function emit() {
+    if (!whole) return; listeners.slice().forEach(function (L) { if (!L.on) return; var l = pick(L.q), ch = []; l.forEach(function (p) { if (L.at[p] !== docs[p].at) { ch.push({ type: L.at[p] ? 'modified' : 'added', doc: snap(p, docs[p]) }); L.at[p] = docs[p].at; } }); if (L.first && !ch.length) return; L.first = true; try { L.fn(shot(l, ch)); } catch (e) { console.error(e); } });
+  }
+  function query(q) {
+    return { orderBy: function (f, dir) { if (f !== 'k' || dir !== 'desc') throw err('invalid_argument'); return query(Object.assign({}, q, { by: 1 })); }, limit: function (n) { return query(Object.assign({}, q, { n: n })); }, where: function (f, op, v) { if (f !== 'k' || op !== '<') throw err('invalid_argument'); return query(Object.assign({}, q, { lt: v })); },
+      get: function () { return pull().then(function () { return shot(pick(q), []); }); },
+      onSnapshot: function (fn) { var L = { q: q, fn: fn, at: {}, on: true }; listeners.push(L); if (whole) setTimeout(emit, 0); else if (!asking) beat(); return function () { L.on = false; listeners = listeners.filter(function (x) { return x !== L; }); }; },
+      doc: function (id) { return doc(q.col + '/' + id); } };
+  }
+  function write(path, body, merge) {
+    return req('/rest/v1/rpc/li_put', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p: path, body: body, merge: !!merge }) }, 30000).then(function (r) { if (isObj(r) && r.gone) throw err('invalid_argument', 'no such document'); if (!isObj(r) || !(r.at > 0)) throw err('unavailable'); used = Date.now(); take([{ path: path, at: r.at, data: r.data }]); setTimeout(emit, 0); });
+  }
+  function doc(path) {
+    return { id: path.slice(path.lastIndexOf('/') + 1), collection: function (c) { return query({ col: path + '/' + c }); }, set: function (b) { return write(path, b, false); }, update: function (b) { return write(path, b, true); },
+      get: function () { return req('/rest/v1/li_docs?select=path,data,at&path=eq.' + enc(path), { method: 'GET' }, 20000).then(function (l) { if (!Array.isArray(l)) throw err('unavailable'); if (l.length && whole) { take(l); setTimeout(emit, 0); } return snap(path, l[0]); }); } };
+  }
+
+  /* ---------- the files ---------- */
+  var urls = {}, BOOK = 'li_sync_files_v1', CACHE = 400 * 1048576;
+  function at(id) { return '/storage/v1/object/' + BUCKET + '/' + who.id + '/' + enc(id); }
+  function book(fn) { var o; try { o = JSON.parse(localStorage.getItem(BOOK) || '{}'); } catch (e) { o = {}; } if (!isObj(o)) o = {}; var r = fn(o); try { localStorage.setItem(BOOK, JSON.stringify(o)); } catch (e) { /* a convenience */ } return r; }
+  function stash(id, b) {
+    if (b.size > CACHE / 3) return; run('f', 'readwrite', function (s) { return s.put(b, id); }).then(function () {
+      var gone = book(function (o) { o[id] = [Date.now(), b.size]; var ks = Object.keys(o).sort(function (x, y) { return o[x][0] - o[y][0]; }), sum = ks.reduce(function (n, k) { return n + num(o[k][1], 0); }, 0), l = []; while (sum > CACHE && ks.length > 1) { var k = ks.shift(); sum -= num(o[k][1], 0); l.push(k); delete o[k]; } return l; });
+      if (gone.length) run('f', 'readwrite', function (s) { gone.forEach(function (k) { s.delete(k); }); }).catch(function () { });
+    }).catch(function () { /* fetched again next time */ });
+  }
+  /* A file is fetched once and then stays on this device, so the pictures are there without a connection too. */
+  A.file = function (id, keep) { return run('f', 'readonly', function (s) { return s.get(id); }).catch(function () { return null; }).then(function (b) { if (b) return b; return req(at(id).replace('/object/', '/object/authenticated/'), { method: 'GET', blob: true }, 0).then(function (x) { if (!(x instanceof Blob) || !x.size) return null; if (keep) stash(id, x); return x; }); }); };
+  A.url = function (id) { return urls[id] || (urls[id] = A.file(id, true).then(function (b) { if (!b) delete urls[id]; return b ? window.URL.createObjectURL(b) : null; }, function () { delete urls[id]; return null; })); };
+  var assets = {
+    upload: function (b, o) { var id = 'a' + uid('') + Math.random().toString(36).slice(2, 10); id = id.replace(/[^a-z0-9]/gi, ''); return req(at(id), { method: 'POST', headers: { 'Content-Type': (o && o.type) || b.type || 'application/octet-stream', 'x-upsert': 'true' }, body: b }, 0).then(function () { return { id: id }; }); },
+    delete: function (id) { delete urls[id]; run('f', 'readwrite', function (s) { return s.delete(id); }).catch(function () { }); book(function (x) { delete x[id]; }); return req(at(id), { method: 'DELETE' }, 20000); }
+  };
+
+  A.use = function (name) { return Promise.resolve(name === 'db' ? { collection: function (c) { if (c !== ROOT) throw err('invalid_argument'); return query({ col: c }); } } : name === 'user' ? { id: function () { return Promise.resolve(who.id); } } : name === 'assets' ? assets : null); };
+
+  /* ---------- signing in and out ---------- */
+  /* Resolves to '' or to what went wrong, in words. */
+  A.enter = function (mail, pass) {
+    return auth('password', { email: mail, password: pass }).then(function (r) {
+      var b = isObj(r.body) ? r.body : {}, c = String(b.error_code || b.error || ''); if (!r.ok || !b.access_token || !isObj(b.user)) return r.status === 429 ? 'Too many tries. Wait a minute.' : /not_confirmed/.test(c) ? 'This user is not confirmed yet in Supabase.' : r.status >= 500 ? 'The account does not answer. Is the project paused?' : 'Email or password is wrong.';
+      var h = { apikey: KEY, Authorization: 'Bearer ' + b.access_token };
+      return call('/rest/v1/li_docs?select=path&limit=1', { method: 'GET', headers: h }, 20000).then(function (x) {
+        if (!x.ok) return 'The database is not set up yet.'; return hold(b).then(function () { try { localStorage.setItem(FLAG, JSON.stringify({ id: String(b.user.id), mail: String(b.user.email || mail).slice(0, 120) })); } catch (e) { return 'This browser keeps nothing, so it cannot stay signed in.'; } return ''; });
+      });
+    }).catch(function () { return navigator.onLine === false ? 'You are offline.' : 'No answer. Check your connection, or whether the project is paused.'; });
+  };
+  A.leave = function () {
+    var s = ses; clearTimeout(timer); A.out = true; if (s) call('/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.a } }, 4000).catch(function () { });
+    try { localStorage.removeItem(FLAG); } catch (e) { /* ignore */ } return run('s', 'readwrite', function (x) { return x.delete('session'); }).catch(function () { });
+  };
+  A.sheet = function () {
+    openSheet(sheetHead('Sync', 'Sign in on every device. The same data on all of them.') + '<form class="su-form" novalidate><div class="field"><label for="suM">Email</label><input id="suM" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(A.mail) + '"></div><div class="field"><label for="suP">Password</label><input id="suP" type="password" autocomplete="current-password"></div><div class="se-err" id="suErr" role="alert"></div><div class="sheet-foot"><button type="submit" class="btn big" id="suGo"><span>Sign in</span></button></div></form>');
+    var f = document.querySelector('.su-form'), busy = false; f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (busy) return; var m = $id('suM').value.trim(), p = $id('suP').value, say = function (t) { $id('suErr').textContent = t; }; if (!/.+@.+/.test(m) || !p) { say('Fill in both.'); return; } busy = true; say(''); $id('suGo').disabled = true; $id('suGo').firstChild.textContent = 'Signing in';
+      A.enter(m, p).then(function (bad) { if (!bad) { try { flushSave(); } catch (x) { /* ignore */ } location.reload(); return; } busy = false; if (!f.isConnected) return; $id('suP').value = ''; $id('suGo').disabled = false; $id('suGo').firstChild.textContent = 'Sign in'; say(bad); });
+    });
+  };
+  A.bye = function () {
+    var n = App.cloud && App.cloud.saving; if (A.on && !A.out && (n || (App.cloud && App.cloud.problem))) { toast('Not everything is in your account yet. Try again in a moment.', 5000); return; }
+    A.leave().then(function () { try { flushSave(); } catch (x) { /* ignore */ } location.reload(); });
+  };
+
+  if (!A.on) return;
+  ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { var idle = Date.now() - used >= 180000; used = Date.now(); if (idle && whole) beat(); }, { passive: true, capture: true }); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else if (listeners.length) { used = Date.now(); beat(); } });
+  window.addEventListener('online', function () { if (listeners.length) { fails = 0; beat(); } });
+})();
+
 /* ==== 85-cloud.js ==== */
 /* ============================================================
    CLOUD: the website version.
@@ -15048,8 +15198,8 @@ var NEWS = [
    - Tab, folds, sound, the rank seen and other choices of one device (S.ui.tab, S.ui.prefs) stay on it.
    ============================================================ */
 (function () {
-  var HOSTED = false;
-  try { HOSTED = !!(window.claude && typeof window.claude.use === 'function'); } catch (e) { HOSTED = false; }
+  var HOSTED = false, SUPA = App.supa && App.supa.on ? App.supa : null;      // SUPA: on its own address, signed in (84-supa.js). The same sync over another database
+  try { HOSTED = !!SUPA || !!(window.claude && typeof window.claude.use === 'function'); } catch (e) { HOSTED = false; }
 
   var waiters = [];
   var C = App.cloud = {
@@ -15114,7 +15264,7 @@ var NEWS = [
   function drop(o) { if (o && typeof o === 'object' && has(o, '_t')) delete o._t; return o; }
   function sig(r) { return !r ? 'none' : r.del ? 'del@' + r.t : (r.j === null ? 'bad' : H(r.j)) + '@' + r.t; }
   function safeUse(name) {
-    try { return Promise.resolve(window.claude.use(name)).then(function (v) { return v || null; }, function () { return null; }); }
+    try { return Promise.resolve(SUPA ? SUPA.use(name) : window.claude.use(name)).then(function (v) { return v || null; }, function () { return null; }); }
     catch (e) { return Promise.resolve(null); }
   }
 
@@ -15794,6 +15944,7 @@ var NEWS = [
     pausedUntil = 0; pump(); sendPics();
   }
   C.flush = flush;
+  C.signedOut = function () { if (C.state === 'connecting' || C.state === 'live') { release(); setProblem('waiting'); } if (App.settings && App.settings.redraw && S.ui.tab === 'settings') App.settings.redraw(); };
 
   /* Does update() merge nested fields and leave the rest alone, as documented? Checked once on a scratch document.
      If it does not, every change is written as the whole record instead, after reading the document first. */
@@ -15844,7 +15995,16 @@ var NEWS = [
     if (!R.del && R.c && R.c !== m.c) { delete made[key]; replaced(key, m.t); dirtyTouched = true; }
     else if (R.del || (confirmed && Date.now() - m.t > WATCH)) { delete made[key]; dirtyTouched = true; }
   }
+  /* On its own address the app opens without a connection too. Which file belongs to which photo is remembered for that, and only for showing it: what is sent never comes from here. */
+  var NAMES = 'li_sync_names_v1', nameTimer = 0, before_ = null;
+  function saveNames() { clearTimeout(nameTimer); nameTimer = 0; if (!SUPA || !synced) return; try { localStorage.setItem(NAMES, JSON.stringify({ u: SUPA.id, m: imgMap, p: imgMore })); } catch (e) { /* a convenience */ } }
+  function keepNames() { if (SUPA && synced && !nameTimer) nameTimer = setTimeout(saveNames, 800); }      // before the first sync there is nothing to keep: the moment it is done saves them all
+  function lastFile(id) {
+    if (!SUPA || synced || pics[id]) return Promise.resolve(null); if (!before_) { before_ = readJson(NAMES); if (!isObj(before_) || before_.u !== SUPA.id || !isObj(before_.m)) before_ = { m: {}, p: {} }; }
+    var a = has(before_.m, id) ? before_.m[id] : null; return a && !(isObj(before_.p) && before_.p[id]) ? SUPA.file(a, true).catch(function () { return null; }) : Promise.resolve(null);
+  }
   function nameIt(id, d) {
+    keepNames();
     if (!d) { delete imgMap[id]; delete imgMore[id]; return; } imgMap[id] = d.a;
     var p = (Array.isArray(d.p) ? d.p : []).filter(function (x) { return typeof x === 'string' && x; }), w = typeof d.w === 'string' ? d.w : ''; if (w || p.length > 1) imgMore[id] = { p: p.length ? p : [d.a], w: w }; else delete imgMore[id];
   }
@@ -15935,7 +16095,7 @@ var NEWS = [
 
   var oldMark = false;      // the account still carries the version number from before: ours goes there first, so that an old page stops instead of writing
   function firstSync() {
-    synced = true;
+    synced = true; saveNames();
     var m = remote['kv/meta'], newer = _hold === 'newer' || outgrown(), mine = hadOwn = S.ui.onboarded, known = count(shadow) > 0;
     emptyAccount = count(remote) === 0 && count(imgMap) === 0 && !known;
     C.state = 'live';
@@ -16077,17 +16237,17 @@ var NEWS = [
       var tick = setInterval(function () { if (picWaiters.indexOf(look) < 0) clearInterval(tick); else look(); }, 400); look();
     });
   }
-  function assetUrl(id) { return imgMap[id] ? C.blobUrl(imgMap[id]) : null; }
+  function assetUrl(id) { return imgMap[id] ? SUPA ? SUPA.url(imgMap[id]) : C.blobUrl(imgMap[id]) : null; }
   Img.url = function (id) {
-    return ready().then(function () { return imgMore[id] ? Img.get(id).then(function (b) { return b ? URL.createObjectURL(b) : null; }) : imgMap[id] && !pics[id] ? assetUrl(id) : Loc.url(id).then(function (u) { return u || assetUrl(id); }); });
+    return ready().then(function () { return imgMore[id] ? Img.get(id).then(function (b) { return b ? URL.createObjectURL(b) : null; }) : imgMap[id] && !pics[id] ? assetUrl(id) : Loc.url(id).then(function (u) { return u || assetUrl(id); }); }).then(function (u) { return u || !SUPA ? u : lastFile(id).then(function (b) { return b ? URL.createObjectURL(b) : null; }); });
   };
   Img.get = function (id) {
-    var grab = function (a) { return fetch(C.blobUrl(a)).then(function (r) { return r.ok ? r.blob() : null; }); };
+    var grab = function (a) { return SUPA ? SUPA.file(a) : fetch(C.blobUrl(a)).then(function (r) { return r.ok ? r.blob() : null; }); };
     var there = function () {
       var M = imgMore[id], all = []; if (!imgMap[id]) return null; if (!M) return grab(imgMap[id]).catch(function () { return null; });
       return M.p.reduce(function (p, a) { return p.then(function () { return grab(a); }).then(function (b) { return b ? unwrap(b) : null; }).then(function (b) { if (!b) throw new Error('a piece is missing'); all.push(b); }); }, Promise.resolve()).then(function () { return new Blob(all, { type: M.w || all[0].type }); }).catch(function () { return null; });
     };
-    return ready().then(function () { return imgMap[id] && !pics[id] ? there() : null; }).then(function (b) { return b || Loc.get(id); }).then(function (b) { return b || (pics[id] ? there() : null); });
+    return ready().then(function () { return imgMap[id] && !pics[id] ? there() : null; }).then(function (b) { return b || Loc.get(id); }).then(function (b) { return b || (pics[id] ? there() : null); }).then(function (b) { return b || (SUPA ? lastFile(id) : null); });
   };
   /* This device first, always. The account gets it when it can. */
   Img.put = function (id, blob) {
@@ -16125,7 +16285,7 @@ var NEWS = [
 
   /* ---------- files ---------- */
   var dlReady = safeUse('downloads').then(function (d) { downloads = d; return d; });
-  App.io.download = function (name, content, mime) {
+  if (!SUPA) App.io.download = function (name, content, mime) {
     return dlReady.then(function (d) {
       if (!d || !d.save) return false;
       var data = content instanceof Blob ? content : new Blob([content], { type: mime || 'application/json' });
@@ -16144,6 +16304,8 @@ var NEWS = [
     document.body.appendChild(veil);
     HOLD.forEach(function (s) { var el = document.querySelector(s); if (el) el.setAttribute('inert', ''); });
     veil.querySelector('.cl-skip').addEventListener('click', function () { release(); if (!synced && C.state === 'connecting') setProblem('waiting'); });
+    /* On its own address the app opens without a connection too: what is here is shown, the account follows. */
+    if (SUPA && S.ui.onboarded) setTimeout(function () { if (veil && !synced && C.state === 'connecting') { release(); if (offline() || SUPA.out) setProblem('waiting'); } }, offline() || SUPA.out ? 0 : 2500);
     veilTimer = setTimeout(function () {
       if (!veil) return;
       veil.querySelector('.cl-sub').textContent = 'This is taking longer than usual. Still trying.';
@@ -16178,6 +16340,7 @@ var NEWS = [
   function kept() { return CAN_STORE && !_saveBad && !_hold; }
   function offline() { return navigator.onLine === false; }
   function problemText(p) {
+    if (SUPA && SUPA.out && p) return 'You are signed out of sync. ' + (kept() ? 'Changes are kept here. ' : '') + 'Sign in again in Settings.';
     var t = offline() && (p === 'unsaved' || p === 'waiting') ? 'You are offline. {k} They are sent when you are back.' : PROBLEMS[p] || '';
     if (kept()) return t.replace('{k} They are sent', 'Kept here, sent').replace('{k}', 'Changes are kept in this browser.');
     return t.replace(/\{k\}.*/, 'This browser keeps nothing either. Back up from Settings before you close.');
@@ -16214,6 +16377,7 @@ var NEWS = [
   function notYet() { return C.saving || (synced && (seeded || S.ui.onboarded) ? count(dirty) : 0); }
   /* The same in a word or two, with the look of the mark: ok | busy | bad. */
   function head() {
+    if (SUPA && SUPA.out) return ['bad', 'Signed out'];
     if (C.state === 'local') return ['bad', 'In this browser only'];
     if (/^(newer|lost)$/.test(C.problem)) return ['bad', 'Reload this page'];
     if (offline()) return ['bad', 'Offline'];
@@ -16226,6 +16390,7 @@ var NEWS = [
   C.statusText = function () { return statusLine().replace(/^You are offline\. /, '').replace(' from Settings', ' below'); };
   function statusLine() {
     var n = notYet(), d;
+    if (SUPA && SUPA.out) return problemText('waiting');
     if (C.problem && PROBLEMS[C.problem]) return problemText(C.problem);
     if (C.state === 'connecting') return offline() ? problemText('waiting') : 'Connecting to your account.';
     if (C.state !== 'live') return 'Not connected.';
@@ -16257,6 +16422,7 @@ var NEWS = [
     });
     if (C.installState === 'available') h += b + 'Install as a desktop app</button>';
     else if (C.installState === 'installed') h += b + 'Open the desktop app</button>';
+    if (SUPA) return h + '<div class="small muted">' + esc(SUPA.mail) + '</div>' + (SUPA.out ? '<button type="button" class="btn" data-k="su-in" onclick="App.supa.sheet()"><span>Sign in again</span></button>' : '<button type="button" class="link-btn" data-k="su-out" onclick="App.supa.bye()">Sign out on this device</button>') + '</div>';
     return h + '<claude-share></claude-share></div>';
   };
   /* Must run straight from a click. */
@@ -16331,7 +16497,7 @@ var NEWS = [
   /* A phone cuts the line while it sleeps, and the line can take its time to come back. After five minutes away the app asks by itself. */
   var away = 0;
   document.addEventListener('visibilitychange', function () { if (document.hidden) { away = Date.now(); flush(); writeSide(); } else { if (away && Date.now() - away > 300000) C.current(function () { }); away = 0; } });
-  window.addEventListener('pagehide', function () { flush(); writeSide(); });
+  window.addEventListener('pagehide', function () { flush(); writeSide(); if (nameTimer) saveNames(); });
 
   /* For the test suite. */
   C._t = { enc: enc, dec: dec, diff: diff, patched: patched, m3: merge3, canon: canon, stable: stable,
@@ -16341,12 +16507,12 @@ var NEWS = [
 /* ==== 86-site.js ==== */
 /* ============================================================
    ON ITS OWN ADDRESS (GitHub Pages): the app as an icon on the home screen, without Claude around it.
-   App.site is true only in the build for that address (build.mjs --site puts the mark li-site into the page). Everywhere else this file does nothing.
-   The data lives on the device. A home screen app on an iPhone has a room of its own: what was logged in Safari is not in it. So Safari is told first.
+   App.site is true only in the build for that address (build.mjs --site puts the mark li-site into the page, 84-supa.js reads it). Everywhere else this file does nothing.
+   The data lives on the device, and with a sign in also in the owner's Supabase project. A home screen app on an iPhone has a room of its own: what was logged in Safari is not in it. So Safari is told first.
    src/site/sw.js keeps the page for when there is no connection.
    ============================================================ */
 (function () {
-  App.site = !!document.querySelector('meta[name="li-site"]') && !(window.claude && typeof window.claude.use === 'function'); if (!App.site) return;
+  if (!App.site) return;
   function alone() { try { return navigator.standalone === true || matchMedia('(display-mode:standalone)').matches; } catch (e) { return false; } }
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
