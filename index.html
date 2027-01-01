@@ -910,6 +910,17 @@ button.slot:active{background:rgba(255,190,110,.07)}
 .td-hunt{position:relative}
 .td-hunt::after{content:"";position:absolute;inset:-4px 0}
 
+/* Running late: pick the minutes */
+.lt-row{padding:6px 0 2px}
+.lt-row + .lt-row{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+.lt-h b{display:block;font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.lt-h span{display:block;font-size:13px;color:var(--ink-3);margin:3px 0 12px;line-height:1.35}
+.lt-chips .chip{flex:1 0 21%;min-height:46px;font-size:15px;text-align:center;padding-left:6px;padding-right:6px}
+.lt-own{display:flex;gap:8px;flex:1 0 100%}
+.lt-own input{flex:1;min-width:0}
+.lt-own .chip{flex:none;padding:0 20px}
+.lt-none{padding:8px 0 4px}
+
 /* ---- 22-next.css ---- */
 /* TOMORROW on the TODAY screen, and the small forms that change one day. Prefix .nx- */
 .nx-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-top:5px}
@@ -3849,6 +3860,14 @@ body.lkd-on:not(.sheet-open) #toast{top:calc(18px + env(safe-area-inset-top,0px)
 .si li p{margin:0;font-size:16.5px;line-height:1.35;color:#fff6ee}
 .si-why{margin:20px 0 8px;font-size:15px;line-height:1.45;color:#c9bcae}
 .si .link-btn{min-height:44px}
+
+/* this device is on its own: one slim line on top of TODAY */
+.su-line{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;margin-bottom:12px;padding:8px 10px 8px 15px;border-radius:14px;border:1px solid rgba(255,176,70,.55);background:rgba(255,150,40,.09);color:var(--ink-2);font-size:13.5px;text-align:left;line-height:1.3}
+.su-line i{flex:none;width:8px;height:8px;border-radius:50%;background:#ffb046;box-shadow:0 0 0 4px rgba(255,176,70,.18)}
+.su-line span{flex:1;min-width:0}
+.su-line b{color:var(--ink)}
+.su-line em{flex:none;font-style:normal;font-weight:800;color:var(--ember-text);padding:7px 12px;border-radius:999px;border:1px solid var(--ember-line);white-space:nowrap}
+.su-line:active{transform:scale(.985)}
 
 </style>
 </head>
@@ -6878,6 +6897,7 @@ function badList(l, w) { return isFinite(w) && l.length && w + lastOf(l).to > 14
 
    relay()      the whole of it: block i starts at another minute, and the rest of the day is laid out again.
    LIVE.offer() what the owner can say right now, with the minutes it means.
+   LIVE.pick()  the same with minutes the owner picks: this block began later, or the next one will.
    LIVE.say()   does it, keeps one line about it in the day's record (S.days[date].live) and gives back the words.
    XP does not hang on any of this.
    ============================================================ */
@@ -6966,18 +6986,20 @@ var LIVE = (function () {
     if (into >= 3 && left - up >= 3 && h.l[h.i + 1] && (!h.work(h.b) || into >= left)) { r = relay(h.l, h.i + 1, h.n + up, h.t); if (r && r.gain && (r.gain.work || h.work(h.b))) o.early = { m: r.gain.m, to: r.gain.name, r: r, at: h.n + up }; }
     r = h.b.train && hasKey(S.workouts.logs, h.t) ? S.workouts.logs[h.t] : null; was = logged(h.t).some(function (x) { return x.at === h.b.from || x.at === h.b.to || (!h.i && x.k === 'late' && x.b === h.b.name); }) || !!(r && (r.done || r.start));      // they said when this one began, or their workout did. The first block of the day keeps its start, so it goes by its name
     if (into >= 3 && into <= 90 && !was) { if (h.b.train) up = 0; r = relay(h.l, h.i, h.n + up, h.t); if (r) o.late = { m: into + up, r: r, at: h.n + up, over: h.i > 0 && h.work(h.l[h.i - 1]) }; }
+    var nx = h.l[h.i + 1];      // what the owner may pick themselves: this block began later, or the next one will
+    o.pick = { now: !was && into <= 90 && relay(h.l, h.i, h.b.from + Math.max(into, 5), h.t) ? { name: h.b.name, from: h.b.from, over: h.i > 0 && h.work(h.l[h.i - 1]) } : null, next: nx && relay(h.l, h.i + 1, nx.from + 5, h.t) ? { name: nx.name, from: nx.from, over: h.work(h.b) } : null };
     o.at = h; return o;
   }
   function names(p) { var by = [], f; p.forEach(function (x) { f = by.filter(function (y) { return y.name === x.name; })[0]; if (f) f.m += x.m; else by.push({ name: x.name, m: x.m }); }); return by; }
   function payWords(r) { var p = names(r.paid), l = p.map(function (x) { return x.m + ' min off ' + x.name; }); return (l.length ? l.join(', ') + '.' : r.lost ? '' : 'There was room for it.') + (r.lost ? (l.length ? ' ' : '') + 'No free time left to pay the rest. Build loses ' + r.lost + ' min.' : ''); }
   /* How often the owner was late in the seven days up to a date. */
   function lates(date) { var n = 0; for (var i = 0; i < 7; i++) n += logged(addDays(date, -i)).filter(function (x) { return x.k === 'late'; }).length; return n; }
-  function write(t, r, x) {
-    var had = ownOf(t) || {}, was = JSON.stringify({ blocks: had.blocks || null, at: had.at === undefined ? null : had.at }), now; if (!putOwn(t, { blocks: r.list })) return null;
-    now = stable(listOn(t)); x.id = uid('v'); if (r.lost) x.lost = r.lost; dayRec(t).live = logged(t).concat([x]).slice(-20); save();
+  function write(t, r, x, drop) {      // drop: the line this one takes the place of (the same block pushed again)
+    var had = ownOf(t) || {}, was = JSON.stringify({ blocks: had.blocks || null, at: had.at === undefined ? null : had.at }), old = drop ? logged(t).filter(function (y) { return y.id === drop; })[0] : null, now; if (!putOwn(t, { blocks: r.list })) return null;
+    now = stable(listOn(t)); x.id = uid('v'); if (r.lost) x.lost = num(x.lost, 0) + r.lost; dayRec(t).live = logged(t).filter(function (y) { return y.id !== drop; }).concat([x]).slice(-20); save();
     return function () {      // back, as long as nobody changed the day since
       if (t !== todayStr() || !mayShape(t) || stable(listOn(t)) !== now) { toast('The day has changed since. Move it by hand.'); return; }
-      putOwn(t, JSON.parse(was)); var d = dayRec(t); d.live = logged(t).filter(function (y) { return y.id !== x.id; }); if (!d.live.length) delete d.live; save(); App.refresh();
+      putOwn(t, JSON.parse(was)); var d = dayRec(t); d.live = logged(t).filter(function (y) { return y.id !== x.id; }).concat(old ? [old] : []); if (!d.live.length) delete d.live; save(); App.refresh();
     };
   }
   /* kind: 'early' or 'late'. Gives { words, undo } or null when it no longer holds. */
@@ -6986,8 +7008,20 @@ var LIVE = (function () {
     back = write(h.t, a.r, { k: kind === 'late' && a.over ? 'over' : kind, m: a.m, b: h.b.name, at: a.at }); if (!back) return null;
     if (kind === 'early') w = a.r.gain.work ? a.m + ' min more for ' + a.to + '.' : 'Done early. ' + a.m + ' min more for ' + a.to + '.';
     else if (a.over) w = h.l[h.i - 1].name + ' ran ' + a.m + ' min over. ' + payWords(a.r);
-    else { n = lates(h.t); w = a.m + ' min late' + (n > 2 ? ', time ' + n + ' in 7 days. Free time keeps paying: ' : n === 2 ? ' again. ' : '. ') + payWords(a.r); }
+    else w = a.m + ' min late' + nag(h.t) + payWords(a.r);
     return { words: w, undo: back, late: kind === 'late' && !a.over };
+  }
+  function nag(t) { var n = lates(t); return n > 2 ? ', time ' + n + ' in 7 days. Free time keeps paying: ' : n === 2 ? ' again. ' : '. '; }
+  /* The owner picks the minutes themselves. 'now': the block that runs began m minutes after its own time, or will. 'next': the one after it starts m minutes later.
+     Pushed twice, the same block keeps one line with the sum. Gives { words, undo, late } or null when it does not fit into the day. */
+  function pick(which, m) {
+    var o = offer(), h = o.at, a = o.pick && o.pick[which], i, b, r, x, p, back, w; m = Math.round(num(m, 0)); if (!a || !(m >= 1 && m <= 600)) return null;
+    i = which === 'now' ? h.i : h.i + 1; b = h.l[i]; r = relay(h.l, i, b.from + m, h.t); if (!r || r.list.length < h.l.length) return null;      // so late that a block would fall out of the day: that is a new plan, not a delay
+    x = { k: a.over ? 'over' : 'late', m: m, b: b.name, at: b.from + m }; p = which === 'next' ? logged(h.t).filter(function (y) { return y.b === b.name && y.at === b.from && y.k === x.k; })[0] : null; if (p) { x.m += p.m; if (p.lost) x.lost = p.lost; }
+    back = write(h.t, r, x, p ? p.id : ''); if (!back) return null;
+    if (which === 'now') w = a.over ? h.l[h.i - 1].name + ' ran ' + m + ' min over. ' + payWords(r) : m + ' min late' + nag(h.t) + payWords(r);
+    else w = a.over ? h.b.name + ' runs ' + m + ' min over. ' + payWords(r) : b.name + ' starts ' + m + ' min late' + nag(h.t) + payWords(r);
+    return { words: w, undo: back, late: !a.over };
   }
   /* The Smith's way in: "I will be 20 minutes late" said before the next block starts, or "20 minutes late" while it runs. Moves the start of the block that is next to begin. */
   function push(m) {
@@ -6997,7 +7031,7 @@ var LIVE = (function () {
   /* Some days in numbers: { late, lateMin, early, earlyMin, over, overMin, lost }. */
   function count(dates) { var o = { late: 0, lateMin: 0, early: 0, earlyMin: 0, over: 0, overMin: 0, lost: 0 }; dates.forEach(function (d) { logged(d).forEach(function (x) { o[x.k]++; o[x.k + 'Min'] += x.m; o.lost += num(x.lost, 0); }); }); return o; }
   function words(dates) { var o = count(dates), l = []; if (o.late) l.push('Late ' + (o.late === 1 ? 'once' : o.late === 2 ? 'twice' : o.late + ' times') + ', ' + fmtDur(o.lateMin)); if (o.early + o.over) l.push(fmtDur(o.earlyMin + o.overMin) + ' won by being done early' + (o.over ? ' or going on' : '')); if (o.lost) l.push(fmtDur(o.lost) + ' of Build lost'); return l.length ? l.join('. ') + '.' : ''; }
-  return { offer: offer, say: say, push: push, count: count, words: words, lates: lates };
+  return { offer: offer, say: say, pick: pick, push: push, count: count, words: words, lates: lates };
 })();
 /* A day's log as it is kept. */
 function normLive(x) { return (Array.isArray(x) ? x : []).map(function (q) { if (!isObj(q) || !hasKey(LIVE_KIND, q.k)) return null; var o = { id: sid(q.id) || uid('v'), k: q.k, m: clamp(Math.round(num(q.m, 0)), 0, 1440), b: str(q.b, 60), at: clamp(Math.round(num(q.at, 0)), 0, 1560) }, l = Math.round(num(q.lost, 0)); if (l > 0) o.lost = Math.min(l, 1440); return o.m ? o : null; }).filter(Boolean).slice(-20); }
@@ -7981,11 +8015,31 @@ App.look = (function () {
   /* Done already, or only starting now: one tap and the rest of the day moves (14-live.js). */
   function moveHtml() {
     var o = LIVE.offer(), b = function (k, w, s) { return '<button type="button" class="td-mv" data-k="mv-' + k + '" onclick="App.today.moved(\'' + k + '\')"><b>' + w + '</b><span>' + esc(s) + '</span></button>'; };
-    return (o.late ? b('late', o.late.over ? 'Starting now' : 'Late start', o.late.m + ' min ' + (o.late.over ? 'over' : 'late')) : '') + (o.early ? b('early', 'Done early', '+' + o.early.m + ' min ' + o.early.to) : '');
+    var p = o.pick || {}, late = o.late || p.now || p.next ? '<button type="button" class="td-mv" data-k="mv-late" aria-haspopup="dialog" onclick="App.today.late()"><b>' + (o.late ? (o.late.over ? 'Starting now' : 'Late start') : 'Running late') + '</b><span>' + (o.late ? o.late.m + ' min ' + (o.late.over ? 'over' : 'late') + ', or pick' : 'Pick how long') + '</span></button>' : '';
+    return late + (o.early ? b('early', 'Done early', '+' + o.early.m + ' min ' + o.early.to) : '');
   }
+  /* Running late: the owner says how long. Either the block that runs began later, or the next one will. */
+  var lateUp = false;
+  function lateHtml() {
+    var o = LIVE.offer(), p = o.pick || {}, h = o.at, w = h ? wakeMinute(h.t) : 0, out = '';
+    var row = function (which, name, sub, list, first) {
+      return '<div class="lt-row"><div class="lt-h"><b>' + esc(name) + '</b><span>' + esc(sub) + '</span></div><div class="chip-row lt-chips" role="group" aria-label="' + esc(name) + ', minutes">' + first + list.map(function (m) { return '<button type="button" class="chip" data-k="lt-' + which + m + '" onclick="App.today.latePick(\'' + which + '\',' + m + ')">' + (which === 'next' ? '+' : '') + m + '</button>'; }).join('') +
+        '<form class="lt-own" novalidate onsubmit="return App.today.lateOwn(event,\'' + which + '\')"><input type="number" inputmode="numeric" min="1" max="600" placeholder="Other, in minutes" aria-label="Other, in minutes" data-k="lt-' + which + '-n"><button type="submit" class="chip" data-k="lt-' + which + '-set">Set</button></form></div></div>';
+    };
+    if (h && (p.now || o.late)) out += row('now', h.b.name, 'Was due ' + clock12(w + h.b.from) + '. How many minutes late does it start?', [5, 10, 15, 20, 30, 45], o.late ? '<button type="button" class="chip on" data-k="lt-go" onclick="App.closeSheet();App.today.moved(\'late\')">Now: ' + o.late.m + '</button>' : '');
+    if (p.next) out += row('next', p.next.name, 'Due ' + clock12(w + p.next.from) + '. How many minutes later does it start?', [5, 10, 15, 20, 30, 45, 60], '');
+    return sheetHead('Running late', 'Free time pays. Build stays whole.') + (out || '<p class="muted lt-none">Nothing can move right now.</p>');
+  }
+  function late() { if (!open(todayStr())) return may(todayStr()); openSheet(lateHtml(), { onClose: function () { lateUp = false; } }); lateUp = true; App.fx.feel('step'); }
+  function latePick(which, m) {
+    if (!open(todayStr())) return may(todayStr()); var r = LIVE.pick(which, m); if (!r) { toast(m > 0 ? 'That does not fit into today.' : 'Type the minutes.'); return; }
+    App.closeSheet(); redraw(); App.fx.feel(r.late ? 'warm' : 'step'); undoToast(r.words, r.undo); shifted();
+  }
+  function lateOwn(e, which) { e.preventDefault(); var n = e.target.querySelector('input'); latePick(which, parseInt(n.value, 10) || 0); return false; }
+  function shifted() { var n = document.querySelector('.td-live'); if (n) { n.classList.add('shift'); setTimeout(function () { n.classList.remove('shift'); }, 900); } }
   function moved(kind) {
     if (!open(todayStr())) return may(todayStr()); var r = LIVE.say(kind); if (!r) { redraw(); return; } redraw(); App.fx.feel(r.late ? 'warm' : kind === 'early' ? 'beat' : 'step'); undoToast(r.words, r.undo);
-    var n = document.querySelector('.td-live'); if (n) { n.classList.add('shift'); setTimeout(function () { n.classList.remove('shift'); }, 900); }
+    shifted();
   }
   /* How long the owner builds that day, and what today won or lost against a normal one. */
   function buildWords(date) { var m = workMinutes(listOn(date), date), d = m - workMinutes(usualList(date), date); return m ? ' · Build ' + fmtDur(m) + (d ? ' <em class="' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + ' min</em>' : '') : ''; }
@@ -8029,7 +8083,7 @@ App.look = (function () {
     var over = !desk && d.closed, none = !roundsFor(t).length, rest = desk && (d.closed ? rows.length > 6 : none && rows.length > 4), off = desk && none && !d.closed && (!rest || d.plan.top3.some(Boolean)), skin = App.skin.rowHtml(t), wide = !next || Math.abs(blocksFor(t).length - blocksFor(addDays(t, 1)).length) > 3 ? ' wide' : '', day = '<div class="col td-day' + wide + '">' + (desk ? '' : smith) + schedHtml(t, d) + '</div>', prom = '<div class="col td-prom">' + promisesHtml(t, d) + footHtml(t, d, last) + (desk && !rest ? smith : '') + (over || rest ? '' : skin) + '</div>';
     next = next ? '<div class="col td-tmrw' + wide + '">' + next + '</div>' : '';
     var round = roundHtml(t, d, free && !last && !planned);
-    el.innerHTML = '<div class="cols td-cols"><div class="col td-now">' + heroHtml(t) + App.look.slot('today', { date: t }) + (ask ? '<div class="card td-asks">' + ask + '</div>' : bar) + topLive + (off ? '' : round) + (rest ? smith + skin : over ? skin : '') + '</div>' + (over ? next + day + prom : (desk ? prom + (off ? '<div class="col td-off">' + round + '</div>' : '') + day : day + prom) + next) + '</div>';
+    el.innerHTML = '<div class="cols td-cols"><div class="col td-now">' + (App.supa && App.supa.line ? App.supa.line() : '') + heroHtml(t) + App.look.slot('today', { date: t }) + (ask ? '<div class="card td-asks">' + ask + '</div>' : bar) + topLive + (off ? '' : round) + (rest ? smith + skin : over ? skin : '') + '</div>' + (over ? next + day + prom : (desk ? prom + (off ? '<div class="col td-off">' + round + '</div>' : '') + day : day + prom) + next) + '</div>';
   };
 
   /* ============================================================
@@ -8276,7 +8330,7 @@ App.look = (function () {
   /* ============================================================
      WIRING
      ============================================================ */
-  App.today = { moreYears: moreYears, openClose: openClose, openDay: openDay, openSOS: openSOS, sosWon: sosWon, toggle: toggle, bump: bump, tick: tick, broken: broken, answer: answer, reopen: reopen, review: review, plan: plan, planDone: planDone, typed: typedLine, step: step, minItem: minItem, cause: cause, brief: brief, lit: lit, leaveTo: leaveTo, see: see, slot: slotHtml, lines: linesOf, setLines: setLines, times: times, evening: evening, dark: dark, moved: moved, redraw: redraw };
+  App.today = { moreYears: moreYears, openClose: openClose, openDay: openDay, openSOS: openSOS, sosWon: sosWon, toggle: toggle, bump: bump, tick: tick, broken: broken, answer: answer, reopen: reopen, review: review, plan: plan, planDone: planDone, typed: typedLine, step: step, minItem: minItem, cause: cause, brief: brief, lit: lit, leaveTo: leaveTo, see: see, slot: slotHtml, lines: linesOf, setLines: setLines, times: times, evening: evening, dark: dark, moved: moved, late: late, latePick: latePick, lateOwn: lateOwn, redraw: redraw };
   App.keys.c = function () { if (App.modal) return false; openClose(); };
   App.keys.s = function () { if (App.modal) return false; openSOS(); };
   App.keys.q = function () { if (App.modal) return false; App.quick(); };
@@ -8293,7 +8347,7 @@ App.look = (function () {
   /* The other device wrote something while a sheet is open here. */
   HOOKS.news.push(function () {
     if (!sheetOpen()) return; if (cl && peekDay(cl.date).closed) { App.closeSheet(); toast('Sealed on your other device.'); return; }
-    if (quick || (cl && cl.step === 1)) redraw(); else if (planFor && $id('tdT0')) freshen($id('sheet'), fieldsNow()); else if (dayUp) resetSheet(dayHtml(dayUp)); else if ($id('sheet').querySelector('.td-brief')) { if (posFor(todayStr()).phase === 'in') resetSheet(briefHtml()); else App.closeSheet(); }      // the year was moved there: today is practice now
+    if (lateUp) { resetSheet(lateHtml()); return; } if (quick || (cl && cl.step === 1)) redraw(); else if (planFor && $id('tdT0')) freshen($id('sheet'), fieldsNow()); else if (dayUp) resetSheet(dayHtml(dayUp)); else if ($id('sheet').querySelector('.td-brief')) { if (posFor(todayStr()).phase === 'in') resetSheet(briefHtml()); else App.closeSheet(); }      // the year was moved there: today is practice now
   });
   HOOKS.adopted.push(function () { if (cl && sheetOpen()) { if (peekDay(cl.date).closed) App.closeSheet(); else paint(); } });
 })();
@@ -14615,9 +14669,13 @@ App.clips = (function () {
    Settings asks for its parts with App.keep.html('data') and App.keep.html('app').
    Prefix .kp-   Namespace App.keep
    ============================================================ */
-var APP_VERSION = '2026-12-31b';     // the day this version was made. A second one on the same day gets a letter: 2026-12-27b
+var APP_VERSION = '2027-01-01';     // the day this version was made. A second one on the same day gets a letter: 2026-12-27b
 /* Newest first. Only what is really there, one line each, in words the owner uses. */
 var NEWS = [
+  { v: '2027-01-01', items: [
+    ['clock', 'Running late: you pick', 'Tap Running late and say how many minutes. This block began later, or the next one will. Free time pays.'],
+    ['check', 'Not synced? It says so', 'On the home screen app a line on top of TODAY shows when this device is on its own. One tap signs in.']
+  ] },
   { v: '2026-12-31b', items: [
     ['clock', 'A chime before a block ends', '10 minutes before, and when it is over. It says what comes next. Off in Settings.'],
     ['clock', 'A timer for anything', 'Tap the clock on the block that runs, or a time on a step of your routine. It rings when it is over.'],
@@ -15268,7 +15326,7 @@ var NEWS = [
   }
   function token() { if (A.out) return Promise.reject(err('unavailable', 'signed out')); return session().then(function (s) { if (!s) { left(); throw err('signed_out'); } return s.x > Date.now() + 60000 ? s : renew(s); }); }
   /* The account let go of this device: the password changed, or it was signed out elsewhere. Nothing is lost, it waits here like without a connection. */
-  function left() { if (A.out) return; A.out = true; clearTimeout(timer); if (App.cloud && App.cloud.signedOut) App.cloud.signedOut(); }
+  function left() { if (A.out) return; A.out = true; clearTimeout(timer); if (App.cloud && App.cloud.signedOut) App.cloud.signedOut(); var n = document.querySelector('.td-now'); if (n && !n.querySelector('.su-line')) n.insertAdjacentHTML('afterbegin', A.line()); }
 
   function why(r) {
     var b = isObj(r.body) ? r.body : {}, st = num(+b.statusCode, 0) || r.status, t = String(b.message || b.error || b.msg || ''), c = String(b.code || '');
@@ -15360,6 +15418,11 @@ var NEWS = [
     A.leave().then(function () { try { flushSave(); } catch (x) { /* ignore */ } location.reload(); });
   };
 
+  /* One slim line on top of TODAY while this device is on its own. Without it nobody notices that the phone and the computer each keep their own days. */
+  A.line = function () {
+    if (A.on && !A.out) return '';
+    return '<button type="button" class="su-line" data-k="su-line" aria-haspopup="dialog" onclick="App.supa.sheet()"><i aria-hidden="true"></i><span><b>' + (A.on ? 'Signed out.' : 'Not synced.') + '</b> ' + (A.on ? 'This device waits. Nothing is lost.' : 'This device is on its own.') + '</span><em>Sign in</em></button>';
+  };
   if (!A.on) return;
   ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { var idle = Date.now() - used >= 180000; used = Date.now(); if (idle && whole) beat(); }, { passive: true, capture: true }); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else if (listeners.length) { used = Date.now(); beat(); } });
